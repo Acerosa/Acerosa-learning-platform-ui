@@ -5,6 +5,8 @@ export type OptionCardsProps = {
     id?: string;
     title?: string;
     prompt: string;
+    /** Evidence the learner must use. Rendered before the question, not inside an option. */
+    scenario?: string;
     instructions?: string;
     options: ActivityOption[];
     correctOptionId?: string | null;
@@ -21,4 +23,4 @@ export type OptionCardsProps = {
     onMarkResponse?: OnMarkBlockResponse;
     onResult?: (result: ActivityResult) => void;
 };
-export declare function OptionCards({ id, title, prompt, instructions, options, correctOptionId, feedback, formative, retry, shuffle, shuffleSeed, maxAttempts, initialSelectedId, initialChecked, initialCorrect, initialCanRetry, onMarkResponse, onResult }: OptionCardsProps): ReactNode;
+export declare function OptionCards({ id, title, prompt, scenario, instructions, options, correctOptionId, feedback, formative, retry, shuffle, shuffleSeed, maxAttempts, initialSelectedId, initialChecked, initialCorrect, initialCanRetry, onMarkResponse, onResult }: OptionCardsProps): ReactNode;

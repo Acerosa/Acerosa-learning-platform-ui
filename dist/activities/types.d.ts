@@ -41,6 +41,8 @@ export type ActivityItem = {
 export type ActivityBlockContent = {
     presentation?: string;
     prompt?: string;
+    /** Situational evidence shown before the prompt. Not part of the option list. */
+    scenario?: string;
     instructions?: string;
     formative?: boolean;
     retry?: boolean;

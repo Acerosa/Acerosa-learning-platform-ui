@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.15
+
+- Single-choice and option-card questions render a `scenario` before the prompt
+  when that evidence is not already included in the prompt.
+
 ## 0.1.14 - 2026-09-12
 
 - Learner interaction marks the interned activity store dirty immediately

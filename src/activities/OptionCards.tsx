@@ -20,6 +20,8 @@ export type OptionCardsProps = {
   id?: string;
   title?: string;
   prompt: string;
+  /** Evidence the learner must use. Rendered before the question, not inside an option. */
+  scenario?: string;
   instructions?: string;
   options: ActivityOption[];
   correctOptionId?: string | null;
@@ -41,6 +43,7 @@ export function OptionCards({
   id = "option-cards",
   title,
   prompt,
+  scenario,
   instructions,
   options,
   correctOptionId,
@@ -214,7 +217,16 @@ export function OptionCards({
     >
       {title ? <h3>{title}</h3> : null}
       {instructions ? <p className="lp-instructions">{instructions}</p> : null}
-      <fieldset className="lp-fieldset" disabled={locked}>
+      {scenario?.trim() && !prompt.includes(scenario.trim()) ? (
+        <p id={`${id}-scenario`} className="lp-callout" data-lp-scenario="">
+          {scenario}
+        </p>
+      ) : null}
+      <fieldset
+        className="lp-fieldset"
+        disabled={locked}
+        aria-describedby={scenario?.trim() && !prompt.includes(scenario.trim()) ? `${id}-scenario` : undefined}
+      >
         <legend>{prompt}</legend>
         <div className="lp-card-grid">
           {ordered.map((option) => {

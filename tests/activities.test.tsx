@@ -1238,6 +1238,51 @@ describe("ActivityBlock", () => {
     );
     expect(screen.getByRole("radio", { name: /Alpha/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Check answer" })).toBeInTheDocument();
+    expect(document.querySelector("[data-lp-scenario]")).toBeNull();
+
+    rerender(
+      <ActivityBlock
+        block={{
+          id: "q1b",
+          type: "single-choice",
+          content: {
+            prompt: "Which OCR attacker type is most likely?",
+            scenario: "A records officer uses their authorised account to copy a contact list after a rota dispute.",
+            options: [
+              { id: "A", label: "Insider" },
+              { id: "B", label: "Scammer" }
+            ],
+            correctOptionId: "A",
+            feedback: {
+              correct: "Authorised access was misused.",
+              incorrect: "Check how they reached the files."
+            }
+          }
+        }}
+      />
+    );
+    const scenario = document.querySelector("[data-lp-scenario]");
+    expect(scenario?.textContent).toMatch(/authorised account/);
+    const question = screen.getByRole("group", { name: "Which OCR attacker type is most likely?" });
+    expect(scenario?.compareDocumentPosition(question) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(question.getAttribute("aria-describedby")).toBe("q1b-scenario");
+
+    rerender(
+      <ActivityBlock
+        block={{
+          id: "q1c",
+          type: "single-choice",
+          content: {
+            prompt: "A records officer copies a contact list.\n\nWhich type is most likely?",
+            scenario: "A records officer copies a contact list.",
+            options: [{ id: "A", label: "Insider" }],
+            correctOptionId: "A"
+          }
+        }}
+      />
+    );
+    expect(document.querySelector("[data-lp-scenario]")).toBeNull();
+    expect(screen.getByRole("group", { name: /copies a contact list/ }).textContent).toMatch(/Which type is most likely/);
 
     rerender(
       <ActivityBlock

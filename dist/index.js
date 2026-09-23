@@ -1,5 +1,5 @@
 import { jsxs as d, jsx as c, Fragment as ot } from "react/jsx-runtime";
-import { useId as Le, useState as M, useEffect as ye, Fragment as it, createContext as Ve, useContext as Ge, useMemo as pe, useRef as be, useCallback as Ae } from "react";
+import { useId as Le, useState as x, useEffect as ye, Fragment as it, createContext as Ve, useContext as Ge, useMemo as pe, useRef as be, useCallback as Ae } from "react";
 import { isUnsafeAuthoredHtml as dt, resolveActivityVersion as ut } from "@learning-platform/core";
 import { isWeekAvailable as pt } from "@learning-platform/core/curriculum-runtime";
 const mt = ["exam", "assignment", "project"], ht = [
@@ -83,27 +83,27 @@ function St({
   duration: s = "",
   status: n = "Not started",
   state: a,
-  href: l,
-  actionLabel: o,
+  href: o,
+  actionLabel: l,
   badge: i = !1,
-  badgeStatus: m,
+  badgeStatus: h,
   headingLevel: u = 2,
-  muted: y = !1
+  muted: f = !1
 }) {
-  const f = u === 3 ? "h3" : "h2", h = [r, s].filter(Boolean), C = a ? ze(a, n) : n;
-  return /* @__PURE__ */ d("article", { className: y ? "lp-card lp-activity-card lp-card--muted is-coming-soon" : "lp-card lp-activity-card", "data-state": a || void 0, children: [
+  const g = u === 3 ? "h3" : "h2", m = [r, s].filter(Boolean), C = a ? ze(a, n) : n;
+  return /* @__PURE__ */ d("article", { className: f ? "lp-card lp-activity-card lp-card--muted is-coming-soon" : "lp-card lp-activity-card", "data-state": a || void 0, children: [
     i ? /* @__PURE__ */ c(
       Te,
       {
-        status: m || a || "planned",
+        status: h || a || "planned",
         label: typeof n == "string" && n !== "Not started" ? n : void 0
       }
     ) : null,
-    h.length ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: h.join(" · ") }) : null,
-    /* @__PURE__ */ c(f, { children: e }),
+    m.length ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: m.join(" · ") }) : null,
+    /* @__PURE__ */ c(g, { children: e }),
     t ? /* @__PURE__ */ c("p", { children: t }) : null,
     /* @__PURE__ */ c("p", { className: "lp-card__meta", children: `Status: ${C}` }),
-    l ? /* @__PURE__ */ c("div", { className: "lp-card__actions", children: /* @__PURE__ */ c("a", { className: "lp-button", href: l, children: o || _t(a) }) }) : null
+    o ? /* @__PURE__ */ c("div", { className: "lp-card__actions", children: /* @__PURE__ */ c("a", { className: "lp-button", href: o, children: l || _t(a) }) }) : null
   ] });
 }
 function wt(e, t) {
@@ -137,19 +137,19 @@ function Et({
   description: s = "",
   action: n
 }) {
-  const a = mt.includes(e) ? e : "assignment", l = `lp-context-${a}`;
+  const a = mt.includes(e) ? e : "assignment", o = `lp-context-${a}`;
   return /* @__PURE__ */ d(
     "section",
     {
       className: `lp-context-panel lp-panel lp-context-panel--${a}`,
-      "aria-labelledby": l,
+      "aria-labelledby": o,
       "data-context-type": a,
       children: [
-        /* @__PURE__ */ c("h2", { id: l, children: t }),
-        r.length ? /* @__PURE__ */ c("dl", { className: "lp-meta-list", children: r.map((o) => /* @__PURE__ */ d("div", { children: [
-          /* @__PURE__ */ c("dt", { children: o.label }),
-          /* @__PURE__ */ c("dd", { children: o.value })
-        ] }, `${o.label}:${o.value}`)) }) : null,
+        /* @__PURE__ */ c("h2", { id: o, children: t }),
+        r.length ? /* @__PURE__ */ c("dl", { className: "lp-meta-list", children: r.map((l) => /* @__PURE__ */ d("div", { children: [
+          /* @__PURE__ */ c("dt", { children: l.label }),
+          /* @__PURE__ */ c("dd", { children: l.value })
+        ] }, `${l.label}:${l.value}`)) }) : null,
         s ? /* @__PURE__ */ c("p", { children: s }) : null,
         n != null && n.label && (n != null && n.href) ? /* @__PURE__ */ c("p", { children: /* @__PURE__ */ c("a", { className: "lp-text-link", href: n.href, children: n.label }) }) : null
       ]
@@ -183,22 +183,22 @@ function xt({
   brandTitle: s,
   brandTagline: n,
   homeHref: a,
-  theme: l = null,
-  actions: o,
+  theme: o = null,
+  actions: l,
   listId: i
 }) {
-  const m = Le(), u = i || `lp-navigation-list-${m}`, [y, f] = M(!1), h = new Set([t, ...r].filter(Boolean)), C = e.find((g) => g.id === "home" && g.enabled !== !1), I = e.filter((g) => g.enabled !== !1);
+  const h = Le(), u = i || `lp-navigation-list-${h}`, [f, g] = x(!1), m = new Set([t, ...r].filter(Boolean)), C = e.find((y) => y.id === "home" && y.enabled !== !1), T = e.filter((y) => y.enabled !== !1);
   ye(() => {
-    function g(v) {
-      v.key === "Escape" && f(!1);
+    function y(b) {
+      b.key === "Escape" && g(!1);
     }
-    return document.addEventListener("keydown", g), () => document.removeEventListener("keydown", g);
+    return document.addEventListener("keydown", y), () => document.removeEventListener("keydown", y);
   }, []);
-  function E(g) {
-    if (g.key === "Escape") {
-      f(!1);
-      const v = g.currentTarget.querySelector(".lp-navigation__toggle");
-      v == null || v.focus();
+  function E(y) {
+    if (y.key === "Escape") {
+      g(!1);
+      const b = y.currentTarget.querySelector(".lp-navigation__toggle");
+      b == null || b.focus();
     }
   }
   return /* @__PURE__ */ c("nav", { className: "lp-navigation", "aria-label": "Main navigation", onKeyDown: E, children: /* @__PURE__ */ d("div", { className: "lp-navigation__bar", children: [
@@ -211,10 +211,10 @@ function xt({
       {
         className: "lp-button lp-button--secondary lp-navigation__toggle",
         type: "button",
-        "aria-expanded": y,
+        "aria-expanded": f,
         "aria-controls": u,
-        "aria-label": y ? "Close main menu" : "Open main menu",
-        onClick: () => f((g) => !g),
+        "aria-label": f ? "Close main menu" : "Open main menu",
+        onClick: () => g((y) => !y),
         children: "Menu"
       }
     ),
@@ -223,32 +223,32 @@ function xt({
       {
         className: "lp-navigation__list",
         id: u,
-        "data-open": y ? "true" : "false",
-        children: I.map((g) => /* @__PURE__ */ c("li", { children: /* @__PURE__ */ c(
+        "data-open": f ? "true" : "false",
+        children: T.map((y) => /* @__PURE__ */ c("li", { children: /* @__PURE__ */ c(
           "a",
           {
             className: "lp-navigation__link",
-            href: g.path,
-            "aria-current": h.has(g.id) ? "page" : void 0,
-            onClick: () => f(!1),
-            children: g.label
+            href: y.path,
+            "aria-current": m.has(y.id) ? "page" : void 0,
+            onClick: () => g(!1),
+            children: y.label
           }
-        ) }, g.id))
+        ) }, y.id))
       }
     ),
-    l ? /* @__PURE__ */ d("label", { className: "lp-theme-control", children: [
+    o ? /* @__PURE__ */ d("label", { className: "lp-theme-control", children: [
       "Theme",
       /* @__PURE__ */ c(
         "select",
         {
           "aria-label": "Theme preference",
-          value: l.preference,
-          onChange: (g) => l.onChange(g.target.value),
-          children: l.modes.map((g) => /* @__PURE__ */ c("option", { value: g, children: g[0].toUpperCase() + g.slice(1) }, g))
+          value: o.preference,
+          onChange: (y) => o.onChange(y.target.value),
+          children: o.modes.map((y) => /* @__PURE__ */ c("option", { value: y, children: y[0].toUpperCase() + y.slice(1) }, y))
         }
       )
     ] }) : null,
-    o ? /* @__PURE__ */ c("div", { className: "lp-navigation__actions", children: o }) : null
+    l ? /* @__PURE__ */ c("div", { className: "lp-navigation__actions", children: l }) : null
   ] }) });
 }
 function Gr({
@@ -258,20 +258,20 @@ function Gr({
   currentId: s = "home",
   currentIds: n = [],
   theme: a = null,
-  actions: l,
-  breadcrumbs: o,
+  actions: o,
+  breadcrumbs: l,
   resolveHref: i,
-  pageHeader: m,
+  pageHeader: h,
   footer: u,
-  learnerHeader: y,
-  notice: f,
-  skipLabel: h = "Skip to main content",
+  learnerHeader: f,
+  notice: g,
+  skipLabel: m = "Skip to main content",
   mainId: C = "main-content",
-  children: I
+  children: T
 }) {
-  const E = u && typeof u == "object" && "lines" in u ? u.lines.map((g) => /* @__PURE__ */ c("p", { children: g }, g)) : u;
+  const E = u && typeof u == "object" && "lines" in u ? u.lines.map((y) => /* @__PURE__ */ c("p", { children: y }, y)) : u;
   return /* @__PURE__ */ d("div", { className: "lp-shell", children: [
-    /* @__PURE__ */ c("a", { className: "lp-skip-link skip-link", href: `#${C}`, children: h }),
+    /* @__PURE__ */ c("a", { className: "lp-skip-link skip-link", href: `#${C}`, children: m }),
     /* @__PURE__ */ c("header", { className: "lp-shell__banner", role: "banner", children: /* @__PURE__ */ c(
       xt,
       {
@@ -281,17 +281,17 @@ function Gr({
         brandTitle: e,
         brandTagline: t,
         theme: a,
-        actions: l
+        actions: o
       }
     ) }),
-    /* @__PURE__ */ c("div", { className: "lp-shell__learner", children: y }),
-    f,
-    o ? /* @__PURE__ */ c(At, { items: o, resolveHref: i }) : null,
-    m != null && m.title ? /* @__PURE__ */ d("div", { className: "lp-page-header page-header", children: [
-      /* @__PURE__ */ c("h1", { children: m.title }),
-      m.subtitle ? /* @__PURE__ */ c("p", { className: "lp-page-header__subtitle", children: m.subtitle }) : null
+    /* @__PURE__ */ c("div", { className: "lp-shell__learner", children: f }),
+    g,
+    l ? /* @__PURE__ */ c(At, { items: l, resolveHref: i }) : null,
+    h != null && h.title ? /* @__PURE__ */ d("div", { className: "lp-page-header page-header", children: [
+      /* @__PURE__ */ c("h1", { children: h.title }),
+      h.subtitle ? /* @__PURE__ */ c("p", { className: "lp-page-header__subtitle", children: h.subtitle }) : null
     ] }) : null,
-    /* @__PURE__ */ c("main", { id: C, className: "lp-shell__main site-main", tabIndex: -1, children: I }),
+    /* @__PURE__ */ c("main", { id: C, className: "lp-shell__main site-main", tabIndex: -1, children: T }),
     /* @__PURE__ */ c("footer", { className: "lp-shell__footer site-footer", role: "contentinfo", children: E })
   ] });
 }
@@ -328,7 +328,7 @@ function zr({
     ] })
   ] }) : /* @__PURE__ */ c("section", { className: "lp-learner-header", "aria-label": "Learner account", hidden: !0 });
 }
-function Mt({ id: e, title: t }) {
+function $t({ id: e, title: t }) {
   const r = [e, t].filter(Boolean).join(" ") || "Learning outcome";
   return /* @__PURE__ */ c("span", { className: "lp-outcome-badge", children: r });
 }
@@ -338,13 +338,13 @@ function Wr({ message: e = "Loading…" }) {
     /* @__PURE__ */ c("span", { children: e })
   ] });
 }
-function $t({
+function Mt({
   title: e = "Progress",
   completed: t = 0,
   total: r = 0,
   description: s = ""
 }) {
-  const n = Math.max(0, Number(r) || 0), a = Math.min(n, Math.max(0, Number(t) || 0)), l = n ? Math.round(a / n * 100) : 0;
+  const n = Math.max(0, Number(r) || 0), a = Math.min(n, Math.max(0, Number(t) || 0)), o = n ? Math.round(a / n * 100) : 0;
   return /* @__PURE__ */ d("article", { className: "lp-card lp-progress-card", children: [
     /* @__PURE__ */ c("h2", { children: e }),
     s ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: s }) : null,
@@ -354,10 +354,10 @@ function $t({
         className: "lp-progress",
         max: n || 1,
         value: a,
-        "aria-label": `${l}% complete`
+        "aria-label": `${o}% complete`
       }
     ),
-    /* @__PURE__ */ c("p", { children: `${a} of ${n} complete (${l}%)` })
+    /* @__PURE__ */ c("p", { children: `${a} of ${n} complete (${o}%)` })
   ] });
 }
 function Pt({
@@ -367,17 +367,17 @@ function Pt({
   summary: s = "",
   defaultOpen: n = !1,
   meta: a,
-  children: l
+  children: o
 }) {
-  const o = bt(r) ? r : "session", i = Oe[o];
-  return /* @__PURE__ */ d("details", { className: "lp-session lp-panel", id: e, "data-kind": o, open: n, children: [
+  const l = bt(r) ? r : "session", i = Oe[l];
+  return /* @__PURE__ */ d("details", { className: "lp-session lp-panel", id: e, "data-kind": l, open: n, children: [
     /* @__PURE__ */ c("summary", { className: "lp-session__summary", children: /* @__PURE__ */ d("span", { className: "lp-session__text", children: [
       /* @__PURE__ */ c("h2", { className: "lp-session__heading", children: t || i }),
       /* @__PURE__ */ c("span", { className: "lp-session__meta", children: a || i })
     ] }) }),
     /* @__PURE__ */ d("div", { className: "lp-session__content", children: [
       s ? /* @__PURE__ */ c("p", { className: "lp-panel-note", children: s }) : null,
-      /* @__PURE__ */ c("div", { className: "lp-activity-list", children: l })
+      /* @__PURE__ */ c("div", { className: "lp-activity-list", children: o })
     ] })
   ] });
 }
@@ -388,14 +388,14 @@ function Lt({
   status: s,
   learningOutcomes: n = [],
   headingLevel: a = 1,
-  showTitle: l = !0
+  showTitle: o = !0
 }) {
-  const o = e ? `Week ${e}${t ? `: ${t}` : ""}` : t || "Week";
+  const l = e ? `Week ${e}${t ? `: ${t}` : ""}` : t || "Week";
   return /* @__PURE__ */ d("header", { className: "lp-week-header", children: [
     s ? /* @__PURE__ */ c(Te, { status: s }) : null,
-    l ? /* @__PURE__ */ c(a === 2 ? "h2" : "h1", { children: o }) : e ? /* @__PURE__ */ c("p", { className: "lp-week-header__kicker", children: `Teaching week ${e}` }) : null,
+    o ? /* @__PURE__ */ c(a === 2 ? "h2" : "h1", { children: l }) : e ? /* @__PURE__ */ c("p", { className: "lp-week-header__kicker", children: `Teaching week ${e}` }) : null,
     r ? /* @__PURE__ */ c("p", { className: "lp-week-header__subtitle", children: r }) : null,
-    n.length ? /* @__PURE__ */ c("ul", { className: "lp-week-header__outcomes", children: n.map((m) => /* @__PURE__ */ c("li", { children: /* @__PURE__ */ c(Mt, { id: m.id, title: m.title }) }, m.id || m.title)) }) : null
+    n.length ? /* @__PURE__ */ c("ul", { className: "lp-week-header__outcomes", children: n.map((h) => /* @__PURE__ */ c("li", { children: /* @__PURE__ */ c($t, { id: h.id, title: h.title }) }, h.id || h.title)) }) : null
   ] });
 }
 function Dt({ previousWeek: e, nextWeek: t }) {
@@ -433,11 +433,11 @@ function Xr({
   sessions: s = [],
   progress: n = null,
   previousWeek: a,
-  nextWeek: l,
-  features: o = {},
+  nextWeek: o,
+  features: l = {},
   renderActivity: i
 }) {
-  const m = yt(o), u = (r == null ? void 0 : r.type) || (r == null ? void 0 : r.contextType), y = s.filter((h) => !(m.showIndependentStudy === !1 && vt(h.kind))), f = i || jt;
+  const h = yt(l), u = (r == null ? void 0 : r.type) || (r == null ? void 0 : r.contextType), f = s.filter((m) => !(h.showIndependentStudy === !1 && vt(m.kind))), g = i || jt;
   return /* @__PURE__ */ d("div", { className: "lp-week", "data-week": e.id || void 0, children: [
     /* @__PURE__ */ c(
       Lt,
@@ -446,12 +446,12 @@ function Xr({
         title: e.title,
         subtitle: e.subtitle,
         status: e.status,
-        learningOutcomes: m.showLearningOutcomes ? t : [],
+        learningOutcomes: h.showLearningOutcomes ? t : [],
         headingLevel: e.headingLevel || 1,
-        showTitle: m.showTitle !== !1
+        showTitle: h.showTitle !== !1
       }
     ),
-    r && gt(m, u) ? /* @__PURE__ */ c(
+    r && gt(h, u) ? /* @__PURE__ */ c(
       Et,
       {
         contextType: u,
@@ -461,18 +461,18 @@ function Xr({
         action: r.action
       }
     ) : null,
-    y.length ? y.map((h) => /* @__PURE__ */ c(
+    f.length ? f.map((m) => /* @__PURE__ */ c(
       Pt,
       {
-        id: h.id,
-        title: h.title,
-        kind: h.kind,
-        summary: h.summary,
-        defaultOpen: h.defaultOpen,
-        meta: Ot(h),
-        children: (h.activities || []).map((C, I) => /* @__PURE__ */ c(it, { children: f(C, I) }, Ft(C, I)))
+        id: m.id,
+        title: m.title,
+        kind: m.kind,
+        summary: m.summary,
+        defaultOpen: m.defaultOpen,
+        meta: Ot(m),
+        children: (m.activities || []).map((C, T) => /* @__PURE__ */ c(it, { children: g(C, T) }, Ft(C, T)))
       },
-      h.id || h.title
+      m.id || m.title
     )) : /* @__PURE__ */ c(
       We,
       {
@@ -481,8 +481,8 @@ function Xr({
         action: e.emptyAction
       }
     ),
-    m.showProgress && n ? /* @__PURE__ */ c($t, { ...n }) : null,
-    /* @__PURE__ */ c(Dt, { previousWeek: a, nextWeek: l })
+    h.showProgress && n ? /* @__PURE__ */ c(Mt, { ...n }) : null,
+    /* @__PURE__ */ c(Dt, { previousWeek: a, nextWeek: o })
   ] });
 }
 const ve = {
@@ -526,11 +526,11 @@ function Zr({
 }) {
   if (Xe(e))
     return a({ href: t, children: r, className: s });
-  const l = Be(e);
+  const o = Be(e);
   return /* @__PURE__ */ d("span", { className: n, "aria-disabled": "true", children: [
     /* @__PURE__ */ c("span", { className: "lp-week-access-link__label", children: r }),
     " ",
-    /* @__PURE__ */ c(Te, { status: l || "planned" })
+    /* @__PURE__ */ c(Te, { status: o || "planned" })
   ] });
 }
 function Jr({ week: e, children: t, fallback: r }) {
@@ -573,12 +573,12 @@ function Kt({
     recordResponse: (n) => {
       var i;
       if ((i = r == null ? void 0 : r.markDirty) == null || i.call(r), typeof (r == null ? void 0 : r.save) != "function") return;
-      const a = (typeof r.load == "function" ? r.load() : null) || {}, l = {
+      const a = (typeof r.load == "function" ? r.load() : null) || {}, o = {
         ...a.responses && typeof a.responses == "object" && !Array.isArray(a.responses) ? a.responses : {}
-      }, o = {
+      }, l = {
         ...a.checked && typeof a.checked == "object" && !Array.isArray(a.checked) ? a.checked : {}
       };
-      l[e] = n, o[e] = !1, r.save({ ...a, responses: l, checked: o }, { remote: !1 });
+      o[e] = n, l[e] = !1, r.save({ ...a, responses: o, checked: l }, { remote: !1 });
     }
   }), [e, r]);
   return /* @__PURE__ */ c(Je.Provider, { value: s, children: t });
@@ -601,11 +601,11 @@ function Ut(e, t, r) {
   }
 }
 function Vt(e, t = {}, r = {}, s = {}) {
-  var i, m;
+  var i, h;
   if (!((i = e == null ? void 0 : e.isDirty) != null && i.call(e)))
     return { responses: t, checked: r, results: s };
-  const n = ((m = e.load) == null ? void 0 : m.call(e)) || {}, a = n.responses && typeof n.responses == "object" && !Array.isArray(n.responses) ? { ...t, ...n.responses } : t, l = n.checked && typeof n.checked == "object" && !Array.isArray(n.checked) ? { ...r, ...n.checked } : r, o = n.results && typeof n.results == "object" && !Array.isArray(n.results) ? { ...s, ...n.results } : s;
-  return { responses: a, checked: l, results: o };
+  const n = ((h = e.load) == null ? void 0 : h.call(e)) || {}, a = n.responses && typeof n.responses == "object" && !Array.isArray(n.responses) ? { ...t, ...n.responses } : t, o = n.checked && typeof n.checked == "object" && !Array.isArray(n.checked) ? { ...r, ...n.checked } : r, l = n.results && typeof n.results == "object" && !Array.isArray(n.results) ? { ...s, ...n.results } : s;
+  return { responses: a, checked: o, results: l };
 }
 const Gt = ["neutral", "correct", "incorrect", "informative", "hint"], zt = {
   neutral: { tone: "info", label: "Feedback" },
@@ -778,8 +778,8 @@ function tr(e, t) {
   if (r.length < 2) return r;
   const s = er(t);
   for (let n = r.length - 1; n > 0; n -= 1) {
-    const a = Math.floor(s() * (n + 1)), l = r[n];
-    r[n] = r[a], r[a] = l;
+    const a = Math.floor(s() * (n + 1)), o = r[n];
+    r[n] = r[a], r[a] = o;
   }
   return r;
 }
@@ -793,32 +793,32 @@ function et(e) {
   ].map((r) => r == null ? "" : String(r).trim()).filter(Boolean);
   return t.length ? t.join("|") : "default";
 }
-function Me(e, t, r = "default") {
+function $e(e, t, r = "default") {
   return !t || e.length < 2 ? e.slice() : tr(e, r);
 }
-function $e(e) {
+function Me(e) {
   const t = Ce(), r = !!(e.initialChecked && e.hasResponse), s = Pe({
     checked: r,
     hasResponse: e.hasResponse,
     correct: e.initialCorrect,
     feedback: e.feedback,
     recordedMessage: Ie
-  }), n = be("idle"), [a, l] = M((s == null ? void 0 : s.status) || "neutral"), [o, i] = M((s == null ? void 0 : s.message) || ""), [m, u] = M((s == null ? void 0 : s.serverCorrect) ?? null), [y, f] = M(e.initialCanRetry);
+  }), n = be("idle"), [a, o] = x((s == null ? void 0 : s.status) || "neutral"), [l, i] = x((s == null ? void 0 : s.message) || ""), [h, u] = x((s == null ? void 0 : s.serverCorrect) ?? null), [f, g] = x(e.initialCanRetry);
   return ye(() => {
     if (t.isDirty() || n.current === "live") return;
     if (!e.initialChecked || !e.hasResponse) {
-      n.current = "idle", l("neutral"), i(""), u(null);
+      n.current = "idle", o("neutral"), i(""), u(null);
       return;
     }
     if (n.current === "retry") return;
-    const h = Pe({
+    const m = Pe({
       checked: !0,
       hasResponse: !0,
       correct: e.initialCorrect,
       feedback: e.feedback,
       recordedMessage: Ie
     });
-    h && (l(h.status), i(h.message), u(h.serverCorrect), typeof e.initialCanRetry == "boolean" && f(e.initialCanRetry), (h.status === "correct" || h.status === "incorrect" || h.status === "informative") && (n.current = "restored"));
+    m && (o(m.status), i(m.message), u(m.serverCorrect), typeof e.initialCanRetry == "boolean" && g(e.initialCanRetry), (m.status === "correct" || m.status === "incorrect" || m.status === "informative") && (n.current = "restored"));
   }, [
     e.feedback,
     e.hasResponse,
@@ -828,13 +828,13 @@ function $e(e) {
     t
   ]), {
     status: a,
-    message: o,
-    serverCorrect: m,
-    serverCanRetry: y,
-    setStatus: l,
+    message: l,
+    serverCorrect: h,
+    serverCanRetry: f,
+    setStatus: o,
     setMessage: i,
     setServerCorrect: u,
-    setServerCanRetry: f,
+    setServerCanRetry: g,
     markLive: () => {
       n.current = "live";
     },
@@ -847,8 +847,8 @@ function Re(e) {
   return e == null ? !1 : typeof e == "string" || Array.isArray(e) ? e.length > 0 : typeof e == "object" ? Object.keys(e).length > 0 : !0;
 }
 function Ye(e, t) {
-  const r = Ce(), [s, n] = M(Re(e) ? e : t), a = be(Re(e)), l = be(s);
-  l.current = s, ye(() => {
+  const r = Ce(), [s, n] = x(Re(e) ? e : t), a = be(Re(e)), o = be(s);
+  o.current = s, ye(() => {
     if (!r.isDirty()) {
       if (Re(e)) {
         a.current = !0, n(e);
@@ -857,14 +857,14 @@ function Ye(e, t) {
       a.current && (a.current = !1, n(t));
     }
   }, [t, e, r]);
-  const o = Ae((i) => {
-    const m = l.current, u = typeof i == "function" ? i(m) : i;
-    r.recordResponse(u), l.current = u, n(u);
+  const l = Ae((i) => {
+    const h = o.current, u = typeof i == "function" ? i(h) : i;
+    r.recordResponse(u), o.current = u, n(u);
   }, [r]);
-  return [s, o];
+  return [s, l];
 }
 function Se(e, t) {
-  const r = Ce(), [s, n] = M(!!(e && t));
+  const r = Ce(), [s, n] = x(!!(e && t));
   return ye(() => {
     if (!r.isDirty()) {
       if (e && t) {
@@ -878,11 +878,11 @@ function Se(e, t) {
 function we(e) {
   return e.label || e.text || e.id;
 }
-function rr(e, t, r, s, n, a, l, o) {
+function rr(e, t, r, s, n, a, o, l) {
   if (!r) return "Placed";
   if (a) {
-    const i = l == null ? void 0 : l.find((m) => m.itemId === e);
-    return (i == null ? void 0 : i.correct) === !0 ? "Correct" : (i == null ? void 0 : i.correct) === !1 ? "Incorrect" : o || i != null && i.requiresReview ? "Recorded" : "Placed";
+    const i = o == null ? void 0 : o.find((h) => h.itemId === e);
+    return (i == null ? void 0 : i.correct) === !0 ? "Correct" : (i == null ? void 0 : i.correct) === !1 ? "Incorrect" : l || i != null && i.requiresReview ? "Recorded" : "Placed";
   }
   return s ? n[e] === t ? "Correct" : "Incorrect" : "Placed";
 }
@@ -893,105 +893,105 @@ function nr({
   instructions: s,
   items: n,
   categories: a,
-  feedback: l,
-  formative: o = !0,
+  feedback: o,
+  formative: l = !0,
   retry: i = !0,
-  shuffle: m = !1,
+  shuffle: h = !1,
   shuffleSeed: u,
-  maxAttempts: y,
-  initialAssignments: f = {},
-  initialChecked: h = !1,
+  maxAttempts: f,
+  initialAssignments: g = {},
+  initialChecked: m = !1,
   initialCorrect: C,
-  initialCanRetry: I,
+  initialCanRetry: T,
   onMarkResponse: E,
-  onResult: g
+  onResult: y
 }) {
-  const v = pe(
-    () => Me(n, m, u || e),
-    [n, m, u, e]
-  ), [S, T] = Ye(f, {}), [F, q] = M(null), [te, z] = M(0), ce = n.length > 0 && n.every((p) => f[p.id]), [$, O] = Se(h, ce), [L, D] = M(!1), Q = n.length > 0 && n.every((p) => S[p.id]), {
-    status: Y,
-    message: se,
-    serverCanRetry: j,
-    setStatus: U,
-    setMessage: H,
-    setServerCorrect: J,
-    setServerCanRetry: R,
-    markLive: W,
-    markRetry: K
-  } = $e({
-    initialChecked: h,
-    hasResponse: Q,
+  const b = pe(
+    () => $e(n, h, u || e),
+    [n, h, u, e]
+  ), [S, $] = Ye(g, {}), [P, H] = x(null), [X, Z] = x(0), ne = n.length > 0 && n.every((p) => g[p.id]), [M, F] = Se(m, ne), [W, j] = x(!1), R = n.length > 0 && n.every((p) => S[p.id]), {
+    status: se,
+    message: K,
+    serverCanRetry: ce,
+    setStatus: L,
+    setMessage: J,
+    setServerCorrect: B,
+    setServerCanRetry: Y,
+    markLive: U,
+    markRetry: V
+  } = Me({
+    initialChecked: m,
+    hasResponse: R,
     initialCorrect: C,
-    initialCanRetry: I,
-    feedback: l
-  }), [X, V] = M(), [ie, G] = M(!1), ee = Object.fromEntries(
+    initialCanRetry: T,
+    feedback: o
+  }), [q, z] = x(), [oe, Q] = x(!1), G = Object.fromEntries(
     n.filter((p) => p.correctCategoryId).map((p) => [p.id, p.correctCategoryId])
-  ), re = ge(E), N = Ee(o, Object.keys(ee).length > 0, E), B = $ || L, b = ke({
-    checked: $,
+  ), ee = ge(E), te = Ee(l, Object.keys(G).length > 0, E), N = M || W, v = ke({
+    checked: M,
     localRetry: i,
-    localMaxAttempts: y,
-    attempts: te,
-    serverCanRetry: j
-  }), x = v.filter((p) => !S[p.id]), k = v.find((p) => p.id === F);
-  function Z(p) {
-    g == null || g(p);
+    localMaxAttempts: f,
+    attempts: X,
+    serverCanRetry: ce
+  }), w = b.filter((p) => !S[p.id]), A = b.find((p) => p.id === P);
+  function O(p) {
+    y == null || y(p);
   }
-  function de(p, P) {
-    T((A) => ({ ...A, [p]: P })), q(null);
+  function ae(p, D) {
+    $((I) => ({ ...I, [p]: D })), H(null);
+  }
+  function k(p) {
+    H((D) => D === p ? null : p);
+  }
+  function le(p) {
+    P && ae(P, p);
   }
   function _(p) {
-    q((P) => P === p ? null : p);
+    $((D) => {
+      const I = { ...D };
+      return delete I[p], I;
+    }), H(null);
   }
-  function ae(p) {
-    F && de(F, p);
-  }
-  function w(p) {
-    T((P) => {
-      const A = { ...P };
-      return delete A[p], A;
-    }), q(null);
-  }
-  async function le() {
-    if (L) return;
-    if (!n.every((oe) => S[oe.id])) {
-      U("informative"), H("Place every item in a category before checking.");
+  async function ie() {
+    if (W) return;
+    if (!n.every((de) => S[de.id])) {
+      L("informative"), J("Place every item in a category before checking.");
       return;
     }
-    const P = te + 1, A = { ...S };
-    if (re && E) {
-      D(!0), U("informative"), H("Checking your answer…");
+    const D = X + 1, I = { ...S };
+    if (ee && E) {
+      j(!0), L("informative"), J("Checking your answer…");
       try {
-        const oe = xe(
-          await E(A),
-          l,
+        const de = xe(
+          await E(I),
+          o,
           "Your categories have been recorded."
         );
-        W(), z(P), O(!0), V(oe.itemResults), G(oe.requiresReview), J(oe.correct), R(oe.canRetry), U(oe.status), H(oe.message), Z(_e(oe, P, A));
-      } catch (oe) {
-        O(!1), V(void 0), G(!1), J(null), R(!1), U("informative"), H(De(oe)), Z({
+        U(), Z(D), F(!0), z(de.itemResults), Q(de.requiresReview), B(de.correct), Y(de.canRetry), L(de.status), J(de.message), O(_e(de, D, I));
+      } catch (de) {
+        F(!1), z(void 0), Q(!1), B(null), Y(!1), L("informative"), J(De(de)), O({
           completed: !1,
           correct: null,
-          attempts: P,
-          responses: A,
+          attempts: D,
+          responses: I,
           status: "error"
         });
       } finally {
-        D(!1);
+        j(!1);
       }
       return;
     }
-    const ue = N ? n.filter((oe) => S[oe.id] === ee[oe.id]).length : 0, he = N ? ue === n.length : null;
-    W(), z(P), O(!0), V(void 0), G(!1), J(null), U(he === !0 ? "correct" : he === !1 ? "incorrect" : "informative"), H(N ? he ? (l == null ? void 0 : l.correct) || "Those items match the expected categories." : (l == null ? void 0 : l.incorrect) || "Check the categories and try again." : "Your categories have been recorded."), Z({
+    const ue = te ? n.filter((de) => S[de.id] === G[de.id]).length : 0, he = te ? ue === n.length : null;
+    U(), Z(D), F(!0), z(void 0), Q(!1), B(null), L(he === !0 ? "correct" : he === !1 ? "incorrect" : "informative"), J(te ? he ? (o == null ? void 0 : o.correct) || "Those items match the expected categories." : (o == null ? void 0 : o.incorrect) || "Check the categories and try again." : "Your categories have been recorded."), O({
       completed: !0,
       correct: he,
-      score: N ? { correct: ue, total: n.length } : void 0,
-      attempts: P,
-      responses: A
+      score: te ? { correct: ue, total: n.length } : void 0,
+      attempts: D,
+      responses: I
     });
   }
-  function ne() {
-    K(), T({}), q(null), O(!1), D(!1), V(void 0), G(!1), J(null), R(void 0), U("neutral"), H(""), Z({ completed: !1, correct: null, attempts: te, responses: {} });
+  function re() {
+    V(), $({}), H(null), F(!1), j(!1), z(void 0), Q(!1), B(null), Y(void 0), L("neutral"), J(""), O({ completed: !1, correct: null, attempts: X, responses: {} });
   }
   return /* @__PURE__ */ d(
     "section",
@@ -999,69 +999,69 @@ function nr({
       className: "lp-block lp-block--interactive",
       "data-lp-block": "classification",
       "data-lp-block-id": e,
-      "aria-busy": L || void 0,
+      "aria-busy": W || void 0,
       children: [
         t ? /* @__PURE__ */ c("h3", { children: t }) : null,
         s ? /* @__PURE__ */ c("p", { className: "lp-instructions", children: s }) : null,
-        /* @__PURE__ */ c("p", { role: "status", "aria-live": "polite", className: "lp-card__meta", children: k ? `Selected: ${we(k)}. Choose a category.` : "Select an item, then select a category. More than one item can share a category." }),
-        /* @__PURE__ */ d("fieldset", { className: "lp-fieldset", disabled: B, children: [
+        /* @__PURE__ */ c("p", { role: "status", "aria-live": "polite", className: "lp-card__meta", children: A ? `Selected: ${we(A)}. Choose a category.` : "Select an item, then select a category. More than one item can share a category." }),
+        /* @__PURE__ */ d("fieldset", { className: "lp-fieldset", disabled: N, children: [
           /* @__PURE__ */ c("legend", { children: r }),
           /* @__PURE__ */ c("p", { className: "lp-card__meta", children: "Items" }),
           /* @__PURE__ */ d("div", { className: "lp-card__actions", children: [
-            x.map((p) => /* @__PURE__ */ d(
+            w.map((p) => /* @__PURE__ */ d(
               "button",
               {
                 type: "button",
                 className: "lp-button lp-button--secondary",
-                "aria-pressed": F === p.id,
-                onClick: () => _(p.id),
+                "aria-pressed": P === p.id,
+                onClick: () => k(p.id),
                 children: [
                   we(p),
-                  F === p.id ? " (selected)" : ""
+                  P === p.id ? " (selected)" : ""
                 ]
               },
               p.id
             )),
-            x.length === 0 ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: "All items placed." }) : null
+            w.length === 0 ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: "All items placed." }) : null
           ] }),
           /* @__PURE__ */ c("div", { className: "lp-card-grid", children: a.map((p) => {
-            const P = v.filter((A) => S[A.id] === p.id);
+            const D = b.filter((I) => S[I.id] === p.id);
             return /* @__PURE__ */ d("div", { className: "lp-card", children: [
               /* @__PURE__ */ c("p", { children: /* @__PURE__ */ c("strong", { children: p.label }) }),
-              /* @__PURE__ */ c("ul", { className: "lp-activity-list", children: P.map((A) => {
+              /* @__PURE__ */ c("ul", { className: "lp-activity-list", children: D.map((I) => {
                 const ue = rr(
-                  A.id,
+                  I.id,
                   p.id,
-                  $,
-                  N,
+                  M,
+                  te,
+                  G,
                   ee,
-                  re,
-                  X,
-                  ie
+                  q,
+                  oe
                 );
                 return /* @__PURE__ */ c("li", { children: /* @__PURE__ */ d(
                   "button",
                   {
                     type: "button",
                     className: "lp-button lp-button--secondary",
-                    onClick: () => w(A.id),
+                    onClick: () => _(I.id),
                     children: [
-                      we(A),
+                      we(I),
                       " · ",
                       ue,
-                      B ? "" : " · Return"
+                      N ? "" : " · Return"
                     ]
                   }
-                ) }, A.id);
+                ) }, I.id);
               }) }),
-              P.length === 0 ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: "No items yet" }) : null,
+              D.length === 0 ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: "No items yet" }) : null,
               /* @__PURE__ */ d(
                 "button",
                 {
                   type: "button",
                   className: "lp-button",
-                  disabled: !F,
-                  onClick: () => ae(p.id),
+                  disabled: !P,
+                  onClick: () => le(p.id),
                   children: [
                     "Place in ",
                     we(p)
@@ -1072,7 +1072,7 @@ function nr({
           }) }),
           /* @__PURE__ */ d("details", { children: [
             /* @__PURE__ */ c("summary", { children: "Use dropdown lists instead" }),
-            v.map((p) => /* @__PURE__ */ d("p", { className: "lp-form__field", children: [
+            b.map((p) => /* @__PURE__ */ d("p", { className: "lp-form__field", children: [
               /* @__PURE__ */ c("label", { htmlFor: `${e}-${p.id}`, children: we(p) }),
               /* @__PURE__ */ d(
                 "select",
@@ -1080,17 +1080,17 @@ function nr({
                   id: `${e}-${p.id}`,
                   "data-lp-item": p.id,
                   value: S[p.id] || "",
-                  disabled: B,
-                  onChange: (P) => {
-                    const A = P.target.value;
-                    T((ue) => {
+                  disabled: N,
+                  onChange: (D) => {
+                    const I = D.target.value;
+                    $((ue) => {
                       const he = { ...ue };
-                      return A ? he[p.id] = A : delete he[p.id], he;
-                    }), q(null);
+                      return I ? he[p.id] = I : delete he[p.id], he;
+                    }), H(null);
                   },
                   children: [
                     /* @__PURE__ */ c("option", { value: "", children: "Select a category" }),
-                    a.map((P) => /* @__PURE__ */ c("option", { value: P.id, children: P.label }, P.id))
+                    a.map((D) => /* @__PURE__ */ c("option", { value: D.id, children: D.label }, D.id))
                   ]
                 }
               )
@@ -1098,10 +1098,10 @@ function nr({
           ] })
         ] }),
         /* @__PURE__ */ d("div", { className: "lp-card__actions", children: [
-          /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: () => void le(), disabled: B, children: L ? "Checking…" : "Check types" }),
-          b ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: ne, children: "Try again" }) : null
+          /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: () => void ie(), disabled: N, children: W ? "Checking…" : "Check types" }),
+          v ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: re, children: "Try again" }) : null
         ] }),
-        /* @__PURE__ */ c(Ne, { state: Y, message: se })
+        /* @__PURE__ */ c(Ne, { state: se, message: K })
       ]
     }
   );
@@ -1114,30 +1114,30 @@ function cr(e, t, r) {
   return n && delete s[n], s[t] = r, s;
 }
 function tt(e = {}) {
-  const t = Ce(), [r, s] = M({ ...e }), [n, a] = M(null), l = be(Ke(e));
+  const t = Ce(), [r, s] = x({ ...e }), [n, a] = x(null), o = be(Ke(e));
   ye(() => {
     if (!t.isDirty()) {
       if (Ke(e)) {
-        l.current = !0, s({ ...e });
+        o.current = !0, s({ ...e });
         return;
       }
-      l.current && (l.current = !1, s({}), a(null));
+      o.current && (o.current = !1, s({}), a(null));
     }
   }, [e, t]);
-  const o = Ae((y, f = r) => Object.keys(f).find((h) => f[h] === y) || null, [r]), i = Ae((y) => {
-    a((f) => f === y ? null : y);
-  }, []), m = Ae((y) => {
+  const l = Ae((f, g = r) => Object.keys(g).find((m) => g[m] === f) || null, [r]), i = Ae((f) => {
+    a((g) => g === f ? null : f);
+  }, []), h = Ae((f) => {
     if (!n) {
-      const C = o(y);
+      const C = l(f);
       C && a(C);
       return;
     }
-    const h = cr(r, n, y);
-    s(h), t.recordResponse(h), a(null);
-  }, [o, r, t, n]), u = Ae(() => {
+    const m = cr(r, n, f);
+    s(m), t.recordResponse(m), a(null);
+  }, [l, r, t, n]), u = Ae(() => {
     s({}), a(null), t.recordResponse({});
   }, [t]);
-  return { placements: r, selectedItemId: n, selectItem: i, selectTarget: m, occupantOf: o, reset: u };
+  return { placements: r, selectedItemId: n, selectItem: i, selectTarget: h, occupantOf: l, reset: u };
 }
 function sr({
   id: e = "drag-drop",
@@ -1146,83 +1146,83 @@ function sr({
   instructions: s,
   items: n,
   targets: a,
-  correct: l = {},
-  feedback: o,
+  correct: o = {},
+  feedback: l,
   formative: i = !0,
-  retry: m = !0,
+  retry: h = !0,
   shuffle: u = !1,
-  shuffleSeed: y,
-  maxAttempts: f,
-  initialPlacements: h = {},
+  shuffleSeed: f,
+  maxAttempts: g,
+  initialPlacements: m = {},
   initialChecked: C = !1,
-  initialCorrect: I,
+  initialCorrect: T,
   initialCanRetry: E,
-  onMarkResponse: g,
-  onResult: v
+  onMarkResponse: y,
+  onResult: b
 }) {
-  var de;
+  var ae;
   const S = pe(
-    () => Me(n, u, y || e),
-    [n, u, y, e]
-  ), { placements: T, selectedItemId: F, selectItem: q, selectTarget: te, occupantOf: z, reset: ce } = tt(h), [$, O] = M(0), L = n.length > 0 && n.every((_) => h[_.id]), [D, Q] = Se(C, L), [Y, se] = M(!1), j = n.length > 0 && n.every((_) => T[_.id]), {
-    status: U,
-    message: H,
-    serverCanRetry: J,
-    setStatus: R,
-    setMessage: W,
-    setServerCorrect: K,
-    setServerCanRetry: X,
-    markLive: V,
-    markRetry: ie
-  } = $e({
+    () => $e(n, u, f || e),
+    [n, u, f, e]
+  ), { placements: $, selectedItemId: P, selectItem: H, selectTarget: X, occupantOf: Z, reset: ne } = tt(m), [M, F] = x(0), W = n.length > 0 && n.every((k) => m[k.id]), [j, R] = Se(C, W), [se, K] = x(!1), ce = n.length > 0 && n.every((k) => $[k.id]), {
+    status: L,
+    message: J,
+    serverCanRetry: B,
+    setStatus: Y,
+    setMessage: U,
+    setServerCorrect: V,
+    setServerCanRetry: q,
+    markLive: z,
+    markRetry: oe
+  } = Me({
     initialChecked: C,
-    hasResponse: j,
-    initialCorrect: I,
+    hasResponse: ce,
+    initialCorrect: T,
     initialCanRetry: E,
-    feedback: o
-  }), G = ge(g), ee = Ee(i, Object.keys(l).length > 0, g), re = D || Y, N = ke({
-    checked: D,
-    localRetry: m,
-    localMaxAttempts: f,
-    attempts: $,
-    serverCanRetry: J
-  }), B = S.filter((_) => !T[_.id]), b = (de = S.find((_) => _.id === F)) == null ? void 0 : de.label;
-  function x(_) {
-    v == null || v(_);
+    feedback: l
+  }), Q = ge(y), G = Ee(i, Object.keys(o).length > 0, y), ee = j || se, te = ke({
+    checked: j,
+    localRetry: h,
+    localMaxAttempts: g,
+    attempts: M,
+    serverCanRetry: B
+  }), N = S.filter((k) => !$[k.id]), v = (ae = S.find((k) => k.id === P)) == null ? void 0 : ae.label;
+  function w(k) {
+    b == null || b(k);
   }
-  async function k() {
-    if (Y) return;
-    if (!n.every((p) => T[p.id])) {
-      R("informative"), W("Place every item before checking.");
+  async function A() {
+    if (se) return;
+    if (!n.every((p) => $[p.id])) {
+      Y("informative"), U("Place every item before checking.");
       return;
     }
-    const ae = $ + 1, w = { ...T };
-    if (G && g) {
-      se(!0), R("informative"), W("Checking your answer…");
+    const le = M + 1, _ = { ...$ };
+    if (Q && y) {
+      K(!0), Y("informative"), U("Checking your answer…");
       const p = await qe(
-        g,
-        w,
-        o,
+        y,
+        _,
+        l,
         "Your placements have been recorded."
       );
-      if (se(!1), !p.ok) {
-        Q(!1), K(null), X(!1), R("informative"), W(p.message), x({ completed: !1, correct: null, attempts: ae, responses: w, status: "error" });
+      if (K(!1), !p.ok) {
+        R(!1), V(null), q(!1), Y("informative"), U(p.message), w({ completed: !1, correct: null, attempts: le, responses: _, status: "error" });
         return;
       }
-      V(), O(ae), Q(!0), K(p.marked.correct), X(p.marked.canRetry), R(p.marked.status), W(p.marked.message), x(_e(p.marked, ae, w));
+      z(), F(le), R(!0), V(p.marked.correct), q(p.marked.canRetry), Y(p.marked.status), U(p.marked.message), w(_e(p.marked, le, _));
       return;
     }
-    const le = ee ? n.filter((p) => T[p.id] === l[p.id]).length : 0, ne = ee ? le === n.length : null;
-    V(), O(ae), Q(!0), K(null), R(ne === !0 ? "correct" : ne === !1 ? "incorrect" : "informative"), W(ee ? ne ? (o == null ? void 0 : o.correct) || "Those placements match the expected targets." : (o == null ? void 0 : o.incorrect) || "Check the targets and try again." : "Your placements have been recorded."), x({
+    const ie = G ? n.filter((p) => $[p.id] === o[p.id]).length : 0, re = G ? ie === n.length : null;
+    z(), F(le), R(!0), V(null), Y(re === !0 ? "correct" : re === !1 ? "incorrect" : "informative"), U(G ? re ? (l == null ? void 0 : l.correct) || "Those placements match the expected targets." : (l == null ? void 0 : l.incorrect) || "Check the targets and try again." : "Your placements have been recorded."), w({
       completed: !0,
-      correct: ne,
-      score: ee ? { correct: le, total: n.length } : void 0,
-      attempts: ae,
-      responses: w
+      correct: re,
+      score: G ? { correct: ie, total: n.length } : void 0,
+      attempts: le,
+      responses: _
     });
   }
-  function Z() {
-    ie(), ce(), Q(!1), se(!1), K(null), X(void 0), R("neutral"), W(""), x({ completed: !1, correct: null, attempts: $, responses: {} });
+  function O() {
+    oe(), ne(), R(!1), K(!1), V(null), q(void 0), Y("neutral"), U(""), w({ completed: !1, correct: null, attempts: M, responses: {} });
   }
   return /* @__PURE__ */ d(
     "section",
@@ -1230,60 +1230,60 @@ function sr({
       className: "lp-block lp-block--interactive",
       "data-lp-block": "drag-drop",
       "data-lp-block-id": e,
-      "aria-busy": Y || void 0,
+      "aria-busy": se || void 0,
       children: [
         t ? /* @__PURE__ */ c("h3", { children: t }) : null,
         s ? /* @__PURE__ */ c("p", { className: "lp-instructions", children: s }) : null,
         /* @__PURE__ */ c("p", { children: r }),
-        /* @__PURE__ */ c("p", { role: "status", "aria-live": "polite", className: "lp-card__meta", children: b ? `Selected: ${b}. Choose a target.` : "Select an item, then select a target to place it." }),
-        /* @__PURE__ */ d("fieldset", { className: "lp-fieldset", disabled: re, children: [
+        /* @__PURE__ */ c("p", { role: "status", "aria-live": "polite", className: "lp-card__meta", children: v ? `Selected: ${v}. Choose a target.` : "Select an item, then select a target to place it." }),
+        /* @__PURE__ */ d("fieldset", { className: "lp-fieldset", disabled: ee, children: [
           /* @__PURE__ */ c("legend", { children: "Items" }),
           /* @__PURE__ */ d("div", { className: "lp-card__actions", children: [
-            B.map((_) => /* @__PURE__ */ d(
+            N.map((k) => /* @__PURE__ */ d(
               "button",
               {
                 type: "button",
                 className: "lp-button lp-button--secondary",
-                "aria-pressed": F === _.id,
-                onClick: () => q(_.id),
+                "aria-pressed": P === k.id,
+                onClick: () => H(k.id),
                 children: [
-                  _.label,
-                  F === _.id ? " (selected)" : ""
+                  k.label,
+                  P === k.id ? " (selected)" : ""
                 ]
               },
-              _.id
+              k.id
             )),
-            B.length === 0 ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: "All items placed." }) : null
+            N.length === 0 ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: "All items placed." }) : null
           ] })
         ] }),
-        /* @__PURE__ */ d("fieldset", { className: "lp-fieldset", disabled: re, children: [
+        /* @__PURE__ */ d("fieldset", { className: "lp-fieldset", disabled: ee, children: [
           /* @__PURE__ */ c("legend", { children: "Targets" }),
-          /* @__PURE__ */ c("div", { className: "lp-card-grid", children: a.map((_) => {
-            const ae = z(_.id), w = n.find((ne) => ne.id === ae), le = D && ee && ae && !G ? l[ae] === _.id ? "Correct" : "Incorrect" : w ? "Placed" : "Empty";
+          /* @__PURE__ */ c("div", { className: "lp-card-grid", children: a.map((k) => {
+            const le = Z(k.id), _ = n.find((re) => re.id === le), ie = j && G && le && !Q ? o[le] === k.id ? "Correct" : "Incorrect" : _ ? "Placed" : "Empty";
             return /* @__PURE__ */ d("div", { className: "lp-card", children: [
-              /* @__PURE__ */ c("p", { children: /* @__PURE__ */ c("strong", { children: _.label }) }),
+              /* @__PURE__ */ c("p", { children: /* @__PURE__ */ c("strong", { children: k.label }) }),
               /* @__PURE__ */ d("p", { className: "lp-card__meta", children: [
-                w ? w.label : "No item yet",
+                _ ? _.label : "No item yet",
                 " · ",
-                le
+                ie
               ] }),
               /* @__PURE__ */ c(
                 "button",
                 {
                   type: "button",
                   className: "lp-button",
-                  onClick: () => te(_.id),
-                  children: w ? `Place on ${_.label} (replace ${w.label})` : `Place on ${_.label}`
+                  onClick: () => X(k.id),
+                  children: _ ? `Place on ${k.label} (replace ${_.label})` : `Place on ${k.label}`
                 }
               )
-            ] }, _.id);
+            ] }, k.id);
           }) })
         ] }),
         /* @__PURE__ */ d("div", { className: "lp-card__actions", children: [
-          /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: () => void k(), disabled: re, children: Y ? "Checking…" : "Check placement" }),
-          N ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: Z, children: "Try again" }) : null
+          /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: () => void A(), disabled: ee, children: se ? "Checking…" : "Check placement" }),
+          te ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: O, children: "Try again" }) : null
         ] }),
-        /* @__PURE__ */ c(Ne, { state: U, message: H })
+        /* @__PURE__ */ c(Ne, { state: L, message: J })
       ]
     }
   );
@@ -1292,97 +1292,98 @@ function ar({
   id: e = "option-cards",
   title: t,
   prompt: r,
-  instructions: s,
-  options: n,
-  correctOptionId: a,
+  scenario: s,
+  instructions: n,
+  options: a,
+  correctOptionId: o,
   feedback: l,
-  formative: o = !0,
-  retry: i = !0,
-  shuffle: m = !1,
-  shuffleSeed: u,
-  maxAttempts: y,
-  initialSelectedId: f,
-  initialChecked: h = !1,
-  initialCorrect: C,
-  initialCanRetry: I,
-  onMarkResponse: E,
-  onResult: g
+  formative: i = !0,
+  retry: h = !0,
+  shuffle: u = !1,
+  shuffleSeed: f,
+  maxAttempts: g,
+  initialSelectedId: m,
+  initialChecked: C = !1,
+  initialCorrect: T,
+  initialCanRetry: E,
+  onMarkResponse: y,
+  onResult: b
 }) {
-  const v = pe(
-    () => Me(n, m, u || e),
-    [n, m, u, e]
-  ), S = Ce(), [T, F] = Ye(f || null, null), [q, te] = M(0), [z, ce] = Se(h, !!f), [$, O] = M(!1), L = Pe({
-    checked: !!(h && f),
-    hasResponse: !!f,
-    correct: C,
+  const S = pe(
+    () => $e(a, u, f || e),
+    [a, u, f, e]
+  ), $ = Ce(), [P, H] = Ye(m || null, null), [X, Z] = x(0), [ne, M] = Se(C, !!m), [F, W] = x(!1), j = Pe({
+    checked: !!(C && m),
+    hasResponse: !!m,
+    correct: T,
     feedback: l,
     recordedMessage: Ie
-  }), D = be("idle"), [Q, Y] = M((L == null ? void 0 : L.status) || "neutral"), [se, j] = M((L == null ? void 0 : L.message) || ""), [U, H] = M((L == null ? void 0 : L.serverCorrect) ?? null), [J, R] = M(I);
+  }), R = be("idle"), [se, K] = x((j == null ? void 0 : j.status) || "neutral"), [ce, L] = x((j == null ? void 0 : j.message) || ""), [J, B] = x((j == null ? void 0 : j.serverCorrect) ?? null), [Y, U] = x(E);
   ye(() => {
-    if (S.isDirty() || D.current === "live") return;
-    if (!h || !T) {
-      D.current = "idle", Y("neutral"), j(""), H(null);
+    if ($.isDirty() || R.current === "live") return;
+    if (!C || !P) {
+      R.current = "idle", K("neutral"), L(""), B(null);
       return;
     }
-    if (D.current === "retry") return;
+    if (R.current === "retry") return;
     const N = Pe({
       checked: !0,
       hasResponse: !0,
-      correct: C,
+      correct: T,
       feedback: l,
       recordedMessage: Ie
     });
-    N && (Y(N.status), j(N.message), H(N.serverCorrect), typeof I == "boolean" && R(I), (N.status === "correct" || N.status === "incorrect") && (D.current = "restored"));
-  }, [l, I, h, C, S, T]);
-  const W = ge(E), K = Ee(o, !!a, E), X = `lp-option-cards-${e}`, V = z || $, ie = ke({
-    checked: z,
-    localRetry: i,
-    localMaxAttempts: y,
-    attempts: q,
-    serverCanRetry: J
+    N && (K(N.status), L(N.message), B(N.serverCorrect), typeof E == "boolean" && U(E), (N.status === "correct" || N.status === "incorrect") && (R.current = "restored"));
+  }, [l, E, C, T, $, P]);
+  const V = ge(y), q = Ee(i, !!o, y), z = `lp-option-cards-${e}`, oe = ne || F, Q = ke({
+    checked: ne,
+    localRetry: h,
+    localMaxAttempts: g,
+    attempts: X,
+    serverCanRetry: Y
   });
   function G(N) {
-    g == null || g(N);
+    b == null || b(N);
   }
   async function ee() {
-    if ($) return;
-    if (!T) {
-      Y("informative"), j("Choose an option before checking.");
+    if (F) return;
+    if (!P) {
+      K("informative"), L("Choose an option before checking.");
       return;
     }
-    const N = q + 1, B = { optionId: T };
-    if (W && E) {
-      D.current = "live", O(!0), Y("informative"), j("Checking your answer…");
+    const N = X + 1, v = { optionId: P };
+    if (V && y) {
+      R.current = "live", W(!0), K("informative"), L("Checking your answer…");
       try {
-        const k = xe(await E(B), l, "Your choice has been recorded.");
-        D.current = "live", te(N), ce(!0), H(k.correct), R(k.canRetry), Y(k.status), j(k.message), G(_e(k, N, B));
-      } catch (k) {
-        D.current = "idle", ce(!1), H(null), R(!1), Y("informative"), j(De(k)), G({
+        const O = xe(await y(v), l, "Your choice has been recorded.");
+        R.current = "live", Z(N), M(!0), B(O.correct), U(O.canRetry), K(O.status), L(O.message), G(_e(O, N, v));
+      } catch (O) {
+        R.current = "idle", M(!1), B(null), U(!1), K("informative"), L(De(O)), G({
           completed: !1,
           correct: null,
           attempts: N,
-          responses: B,
+          responses: v,
           status: "error"
         });
       } finally {
-        O(!1);
+        W(!1);
       }
       return;
     }
-    const b = K ? T === a : null, x = K ? b ? (l == null ? void 0 : l.correct) || "That matches the expected option." : (l == null ? void 0 : l.incorrect) || "Check the options and try again." : "Your choice has been recorded.";
-    te(N), ce(!0), D.current = "live", H(null), Y(b === !0 ? "correct" : b === !1 ? "incorrect" : "informative"), j(x), G({
+    const w = q ? P === o : null, A = q ? w ? (l == null ? void 0 : l.correct) || "That matches the expected option." : (l == null ? void 0 : l.incorrect) || "Check the options and try again." : "Your choice has been recorded.";
+    Z(N), M(!0), R.current = "live", B(null), K(w === !0 ? "correct" : w === !1 ? "incorrect" : "informative"), L(A), G({
       completed: !0,
-      correct: b,
-      score: K ? { correct: b ? 1 : 0, total: 1 } : void 0,
+      correct: w,
+      score: q ? { correct: w ? 1 : 0, total: 1 } : void 0,
       attempts: N,
-      responses: B
+      responses: v
     });
   }
-  function re() {
-    D.current = "retry", F(null), ce(!1), O(!1), H(null), R(void 0), Y("neutral"), j(""), G({
+  function te() {
+    R.current = "retry", H(null), M(!1), W(!1), B(null), U(void 0), K("neutral"), L(""), G({
       completed: !1,
       correct: null,
-      attempts: q,
+      attempts: X,
       responses: { optionId: null }
     });
   }
@@ -1392,68 +1393,77 @@ function ar({
       className: "lp-block lp-block--interactive",
       "data-lp-block": "option-cards",
       "data-lp-block-id": e,
-      "aria-busy": $ || void 0,
+      "aria-busy": F || void 0,
       children: [
         t ? /* @__PURE__ */ c("h3", { children: t }) : null,
-        s ? /* @__PURE__ */ c("p", { className: "lp-instructions", children: s }) : null,
-        /* @__PURE__ */ d("fieldset", { className: "lp-fieldset", disabled: V, children: [
-          /* @__PURE__ */ c("legend", { children: r }),
-          /* @__PURE__ */ c("div", { className: "lp-card-grid", children: v.map((N) => {
-            const B = T === N.id, Z = z && K && B || z && W && B && U !== null ? (W ? U === !0 : N.id === a) ? "Correct" : "Incorrect" : B ? "Selected" : "";
-            return /* @__PURE__ */ d("label", { className: "lp-card lp-activity-card", children: [
-              /* @__PURE__ */ c(
-                "input",
-                {
-                  type: "radio",
-                  name: X,
-                  value: N.id,
-                  checked: B,
-                  "data-lp-response": "",
-                  onChange: () => F(N.id)
-                }
-              ),
-              /* @__PURE__ */ d("span", { children: [
-                /* @__PURE__ */ c("strong", { children: N.label }),
-                N.description ? /* @__PURE__ */ d("span", { className: "lp-card__meta", children: [
-                  " — ",
-                  N.description
-                ] }) : null
-              ] }),
-              N.imageSrc ? /* @__PURE__ */ c("img", { src: N.imageSrc, alt: N.imageAlt || N.label }) : null,
-              Z ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: Z }) : null
-            ] }, N.id);
-          }) })
-        ] }),
+        n ? /* @__PURE__ */ c("p", { className: "lp-instructions", children: n }) : null,
+        s != null && s.trim() && !r.includes(s.trim()) ? /* @__PURE__ */ c("p", { id: `${e}-scenario`, className: "lp-callout", "data-lp-scenario": "", children: s }) : null,
+        /* @__PURE__ */ d(
+          "fieldset",
+          {
+            className: "lp-fieldset",
+            disabled: oe,
+            "aria-describedby": s != null && s.trim() && !r.includes(s.trim()) ? `${e}-scenario` : void 0,
+            children: [
+              /* @__PURE__ */ c("legend", { children: r }),
+              /* @__PURE__ */ c("div", { className: "lp-card-grid", children: S.map((N) => {
+                const v = P === N.id, ae = ne && q && v || ne && V && v && J !== null ? (V ? J === !0 : N.id === o) ? "Correct" : "Incorrect" : v ? "Selected" : "";
+                return /* @__PURE__ */ d("label", { className: "lp-card lp-activity-card", children: [
+                  /* @__PURE__ */ c(
+                    "input",
+                    {
+                      type: "radio",
+                      name: z,
+                      value: N.id,
+                      checked: v,
+                      "data-lp-response": "",
+                      onChange: () => H(N.id)
+                    }
+                  ),
+                  /* @__PURE__ */ d("span", { children: [
+                    /* @__PURE__ */ c("strong", { children: N.label }),
+                    N.description ? /* @__PURE__ */ d("span", { className: "lp-card__meta", children: [
+                      " — ",
+                      N.description
+                    ] }) : null
+                  ] }),
+                  N.imageSrc ? /* @__PURE__ */ c("img", { src: N.imageSrc, alt: N.imageAlt || N.label }) : null,
+                  ae ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: ae }) : null
+                ] }, N.id);
+              }) })
+            ]
+          }
+        ),
         /* @__PURE__ */ d("div", { className: "lp-card__actions", children: [
-          /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: () => void ee(), disabled: V, children: $ ? "Checking…" : "Check answer" }),
-          ie ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: re, children: "Try again" }) : null
+          /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: () => void ee(), disabled: oe, children: F ? "Checking…" : "Check answer" }),
+          Q ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: te, children: "Try again" }) : null
         ] }),
-        /* @__PURE__ */ c(Ne, { state: Q, message: se })
+        /* @__PURE__ */ c(Ne, { state: se, message: ce })
       ]
     }
   );
 }
 function lr(e, t) {
-  var o;
+  var l;
   const r = [], s = /\{([A-Za-z0-9_-]+)\}|_{3,}/g;
-  let n = 0, a = 0, l;
-  for (; (l = s.exec(e)) !== null; ) {
-    l.index > n && r.push(e.slice(n, l.index));
-    const i = l[1] || ((o = t[a]) == null ? void 0 : o.id) || `gap-${a + 1}`;
-    a += 1, r.push({ gapId: i }), n = l.index + l[0].length;
+  let n = 0, a = 0, o;
+  for (; (o = s.exec(e)) !== null; ) {
+    o.index > n && r.push(e.slice(n, o.index));
+    const i = o[1] || ((l = t[a]) == null ? void 0 : l.id) || `gap-${a + 1}`;
+    a += 1, r.push({ gapId: i }), n = o.index + o[0].length;
   }
   return n < e.length && r.push(e.slice(n)), !r.some((i) => typeof i != "string") && t[0] && (r.push(" "), r.push({ gapId: t[0].id })), r;
 }
 function or(e, t, r) {
   if (!e || !Object.keys(e).length) return {};
-  const s = new Set(t.map((o) => o.id)), n = new Set(r.map((o) => o.id)), a = Object.keys(e), l = Object.values(e).map(String);
-  if (a.every((o) => n.has(o)) && l.every((o) => s.has(o)))
+  const s = new Set(t.map((l) => l.id)), n = new Set(r.map((l) => l.id)), a = Object.keys(e), o = Object.values(e).map(String);
+  if (a.every((l) => n.has(l)) && o.every((l) => s.has(l)))
     return { ...e };
-  if (a.every((o) => s.has(o)) && l.every((o) => n.has(o))) {
-    const o = {};
-    for (const [i, m] of Object.entries(e))
-      o[String(m)] = i;
-    return o;
+  if (a.every((l) => s.has(l)) && o.every((l) => n.has(l))) {
+    const l = {};
+    for (const [i, h] of Object.entries(e))
+      l[String(h)] = i;
+    return l;
   }
   return { ...e };
 }
@@ -1464,91 +1474,91 @@ function ir({
   instructions: s,
   gaps: n,
   options: a,
-  correctOptionId: l,
-  feedback: o,
+  correctOptionId: o,
+  feedback: l,
   formative: i = !0,
-  retry: m = !0,
+  retry: h = !0,
   shuffle: u = !1,
-  shuffleSeed: y,
-  maxAttempts: f,
-  initialPlacements: h = {},
+  shuffleSeed: f,
+  maxAttempts: g,
+  initialPlacements: m = {},
   initialChecked: C = !1,
-  initialCorrect: I,
+  initialCorrect: T,
   initialCanRetry: E,
-  onMarkResponse: g,
-  onResult: v
+  onMarkResponse: y,
+  onResult: b
 }) {
-  var ae;
-  const S = pe(() => n && n.length ? n : [{ id: "gap", label: "missing term", correctOptionId: l || void 0 }], [l, n]), T = pe(
-    () => Me(a, u, y || e),
-    [a, u, y, e]
-  ), F = pe(() => lr(r, S), [r, S]), q = pe(
-    () => or(h, S, a),
-    [h, a, S]
-  ), { placements: te, selectedItemId: z, selectItem: ce, selectTarget: $, occupantOf: O, reset: L } = tt(q), [D, Q] = M(0), [Y, se] = Se(C, Object.keys(q).length > 0), [j, U] = M(!1), H = S.length > 0 && S.every((w) => !!O(w.id)), {
-    status: J,
-    message: R,
-    serverCanRetry: W,
-    setStatus: K,
-    setMessage: X,
-    setServerCorrect: V,
-    setServerCanRetry: ie,
-    markLive: G,
-    markRetry: ee
-  } = $e({
+  var le;
+  const S = pe(() => n && n.length ? n : [{ id: "gap", label: "missing term", correctOptionId: o || void 0 }], [o, n]), $ = pe(
+    () => $e(a, u, f || e),
+    [a, u, f, e]
+  ), P = pe(() => lr(r, S), [r, S]), H = pe(
+    () => or(m, S, a),
+    [m, a, S]
+  ), { placements: X, selectedItemId: Z, selectItem: ne, selectTarget: M, occupantOf: F, reset: W } = tt(H), [j, R] = x(0), [se, K] = Se(C, Object.keys(H).length > 0), [ce, L] = x(!1), J = S.length > 0 && S.every((_) => !!F(_.id)), {
+    status: B,
+    message: Y,
+    serverCanRetry: U,
+    setStatus: V,
+    setMessage: q,
+    setServerCorrect: z,
+    setServerCanRetry: oe,
+    markLive: Q,
+    markRetry: G
+  } = Me({
     initialChecked: C,
-    hasResponse: H,
-    initialCorrect: I,
+    hasResponse: J,
+    initialCorrect: T,
     initialCanRetry: E,
-    feedback: o
-  }), re = Object.fromEntries(
-    S.map((w) => [w.id, w.correctOptionId]).filter((w) => w[1])
-  ), N = Ee(i, Object.keys(re).length > 0, g), B = Y || j, b = ke({
-    checked: Y,
-    localRetry: m,
-    localMaxAttempts: f,
-    attempts: D,
-    serverCanRetry: W
-  }), x = T.filter((w) => !te[w.id]), k = (ae = a.find((w) => w.id === z)) == null ? void 0 : ae.label;
-  function Z(w) {
-    v == null || v(w);
+    feedback: l
+  }), ee = Object.fromEntries(
+    S.map((_) => [_.id, _.correctOptionId]).filter((_) => _[1])
+  ), te = Ee(i, Object.keys(ee).length > 0, y), N = se || ce, v = ke({
+    checked: se,
+    localRetry: h,
+    localMaxAttempts: g,
+    attempts: j,
+    serverCanRetry: U
+  }), w = $.filter((_) => !X[_.id]), A = (le = a.find((_) => _.id === Z)) == null ? void 0 : le.label;
+  function O(_) {
+    b == null || b(_);
   }
-  async function de() {
-    if (j) return;
-    if (!S.every((A) => O(A.id))) {
-      K("informative"), X("Fill every blank before checking.");
+  async function ae() {
+    if (ce) return;
+    if (!S.every((I) => F(I.id))) {
+      V("informative"), q("Fill every blank before checking.");
       return;
     }
-    const le = D + 1, ne = {};
-    if (S.forEach((A) => {
-      const ue = O(A.id);
-      ue && (ne[A.id] = ue);
-    }), ge(g) && g) {
-      U(!0), K("informative"), X("Checking your answer…");
-      const A = await qe(
-        g,
-        ne,
-        o,
+    const ie = j + 1, re = {};
+    if (S.forEach((I) => {
+      const ue = F(I.id);
+      ue && (re[I.id] = ue);
+    }), ge(y) && y) {
+      L(!0), V("informative"), q("Checking your answer…");
+      const I = await qe(
+        y,
+        re,
+        l,
         "Your phrase has been recorded."
       );
-      if (U(!1), !A.ok) {
-        se(!1), V(null), ie(!1), K("informative"), X(A.message), Z({ completed: !1, correct: null, attempts: le, responses: ne, status: "error" });
+      if (L(!1), !I.ok) {
+        K(!1), z(null), oe(!1), V("informative"), q(I.message), O({ completed: !1, correct: null, attempts: ie, responses: re, status: "error" });
         return;
       }
-      G(), Q(le), se(!0), V(A.marked.correct), ie(A.marked.canRetry), K(A.marked.status), X(A.marked.message), Z(_e(A.marked, le, ne));
+      Q(), R(ie), K(!0), z(I.marked.correct), oe(I.marked.canRetry), V(I.marked.status), q(I.marked.message), O(_e(I.marked, ie, re));
       return;
     }
-    const p = N ? S.filter((A) => ne[A.id] === re[A.id]).length : 0, P = N ? p === S.length : null;
-    G(), Q(le), se(!0), V(null), K(P === !0 ? "correct" : P === !1 ? "incorrect" : "informative"), X(N ? P ? (o == null ? void 0 : o.correct) || "That completes the phrase." : (o == null ? void 0 : o.incorrect) || "Check the missing words and try again." : "Your phrase has been recorded."), Z({
+    const p = te ? S.filter((I) => re[I.id] === ee[I.id]).length : 0, D = te ? p === S.length : null;
+    Q(), R(ie), K(!0), z(null), V(D === !0 ? "correct" : D === !1 ? "incorrect" : "informative"), q(te ? D ? (l == null ? void 0 : l.correct) || "That completes the phrase." : (l == null ? void 0 : l.incorrect) || "Check the missing words and try again." : "Your phrase has been recorded."), O({
       completed: !0,
-      correct: P,
-      score: N ? { correct: p, total: S.length } : void 0,
-      attempts: le,
-      responses: ne
+      correct: D,
+      score: te ? { correct: p, total: S.length } : void 0,
+      attempts: ie,
+      responses: re
     });
   }
-  function _() {
-    ee(), L(), se(!1), U(!1), V(null), ie(void 0), K("neutral"), X(""), Z({ completed: !1, correct: null, attempts: D, responses: {} });
+  function k() {
+    G(), W(), K(!1), L(!1), z(null), oe(void 0), V("neutral"), q(""), O({ completed: !1, correct: null, attempts: j, responses: {} });
   }
   return /* @__PURE__ */ d(
     "section",
@@ -1556,49 +1566,49 @@ function ir({
       className: "lp-block lp-block--interactive",
       "data-lp-block": "fill-gap",
       "data-lp-block-id": e,
-      "aria-busy": j || void 0,
+      "aria-busy": ce || void 0,
       children: [
         t ? /* @__PURE__ */ c("h3", { children: t }) : null,
         s ? /* @__PURE__ */ c("p", { className: "lp-instructions", children: s }) : null,
-        /* @__PURE__ */ c("p", { role: "status", "aria-live": "polite", className: "lp-card__meta", children: k ? `Selected: ${k}. Choose a blank.` : "Select a phrase, then select the blank." }),
-        /* @__PURE__ */ c("p", { children: F.map((w, le) => {
-          if (typeof w == "string") return /* @__PURE__ */ c("span", { children: w }, `text-${le}`);
-          const ne = O(w.gapId), p = a.find((ue) => ue.id === ne), P = S.find((ue) => ue.id === w.gapId), A = Y && N && ne ? re[w.gapId] === ne ? "Correct" : "Incorrect" : p ? "Filled" : "Blank";
+        /* @__PURE__ */ c("p", { role: "status", "aria-live": "polite", className: "lp-card__meta", children: A ? `Selected: ${A}. Choose a blank.` : "Select a phrase, then select the blank." }),
+        /* @__PURE__ */ c("p", { children: P.map((_, ie) => {
+          if (typeof _ == "string") return /* @__PURE__ */ c("span", { children: _ }, `text-${ie}`);
+          const re = F(_.gapId), p = a.find((ue) => ue.id === re), D = S.find((ue) => ue.id === _.gapId), I = se && te && re ? ee[_.gapId] === re ? "Correct" : "Incorrect" : p ? "Filled" : "Blank";
           return /* @__PURE__ */ c(
             "button",
             {
               type: "button",
               className: "lp-button lp-button--secondary",
-              disabled: B,
-              "aria-label": `${(P == null ? void 0 : P.label) || "blank"}: ${(p == null ? void 0 : p.label) || "empty"}. ${A}`,
-              onClick: () => $(w.gapId),
+              disabled: N,
+              "aria-label": `${(D == null ? void 0 : D.label) || "blank"}: ${(p == null ? void 0 : p.label) || "empty"}. ${I}`,
+              onClick: () => M(_.gapId),
               children: (p == null ? void 0 : p.label) || "______"
             },
-            w.gapId
+            _.gapId
           );
         }) }),
-        /* @__PURE__ */ d("fieldset", { className: "lp-fieldset", disabled: B, children: [
+        /* @__PURE__ */ d("fieldset", { className: "lp-fieldset", disabled: N, children: [
           /* @__PURE__ */ c("legend", { children: "Available phrases" }),
-          /* @__PURE__ */ c("div", { className: "lp-card__actions", children: x.map((w) => /* @__PURE__ */ d(
+          /* @__PURE__ */ c("div", { className: "lp-card__actions", children: w.map((_) => /* @__PURE__ */ d(
             "button",
             {
               type: "button",
               className: "lp-button",
-              "aria-pressed": z === w.id,
-              onClick: () => ce(w.id),
+              "aria-pressed": Z === _.id,
+              onClick: () => ne(_.id),
               children: [
-                w.label,
-                z === w.id ? " (selected)" : ""
+                _.label,
+                Z === _.id ? " (selected)" : ""
               ]
             },
-            w.id
+            _.id
           )) })
         ] }),
         /* @__PURE__ */ d("div", { className: "lp-card__actions", children: [
-          /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: () => void de(), disabled: B, children: j ? "Checking…" : "Check phrase" }),
-          b ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: _, children: "Try again" }) : null
+          /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: () => void ae(), disabled: N, children: ce ? "Checking…" : "Check phrase" }),
+          v ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: k, children: "Try again" }) : null
         ] }),
-        /* @__PURE__ */ c(Ne, { state: J, message: R })
+        /* @__PURE__ */ c(Ne, { state: B, message: Y })
       ]
     }
   );
@@ -1610,98 +1620,98 @@ function dr({
   instructions: s,
   items: n,
   correctOrder: a = [],
-  feedback: l,
-  formative: o = !0,
+  feedback: o,
+  formative: l = !0,
   retry: i = !0,
-  shuffle: m = !1,
+  shuffle: h = !1,
   shuffleSeed: u,
-  maxAttempts: y,
-  initialOrder: f,
-  initialChecked: h = !1,
+  maxAttempts: f,
+  initialOrder: g,
+  initialChecked: m = !1,
   initialCorrect: C,
-  initialCanRetry: I,
+  initialCanRetry: T,
   onMarkResponse: E,
-  onResult: g
+  onResult: y
 }) {
-  const v = pe(
-    () => Me(n, m, u || e),
-    [n, m, u, e]
+  const b = pe(
+    () => $e(n, h, u || e),
+    [n, h, u, e]
   ), S = pe(() => {
-    if (!Array.isArray(f) || !f.length) return v;
-    const b = new Map(n.map((k) => [k.id, k])), x = f.map((k) => b.get(k)).filter(Boolean);
-    return x.length === n.length ? x : v;
-  }, [v, f, n]), [T, F] = M(S), q = Ce();
+    if (!Array.isArray(g) || !g.length) return b;
+    const v = new Map(n.map((A) => [A.id, A])), w = g.map((A) => v.get(A)).filter(Boolean);
+    return w.length === n.length ? w : b;
+  }, [b, g, n]), [$, P] = x(S), H = Ce();
   ye(() => {
-    q.isDirty() || !Array.isArray(f) || !f.length || F(S);
-  }, [f, q, S]);
-  const [te, z] = M(0), [ce, $] = Se(h, !!(f != null && f.length)), [O, L] = M(!1), D = T.length > 0, {
-    status: Q,
-    message: Y,
-    serverCanRetry: se,
-    setStatus: j,
-    setMessage: U,
-    setServerCorrect: H,
-    setServerCanRetry: J,
-    markLive: R,
-    markRetry: W
-  } = $e({
-    initialChecked: h,
-    hasResponse: D,
+    H.isDirty() || !Array.isArray(g) || !g.length || P(S);
+  }, [g, H, S]);
+  const [X, Z] = x(0), [ne, M] = Se(m, !!(g != null && g.length)), [F, W] = x(!1), j = $.length > 0, {
+    status: R,
+    message: se,
+    serverCanRetry: K,
+    setStatus: ce,
+    setMessage: L,
+    setServerCorrect: J,
+    setServerCanRetry: B,
+    markLive: Y,
+    markRetry: U
+  } = Me({
+    initialChecked: m,
+    hasResponse: j,
     initialCorrect: C,
-    initialCanRetry: I,
-    feedback: l
-  }), K = ge(E), X = Ee(o, a.length > 0, E), V = ce || O, ie = ke({
-    checked: ce,
+    initialCanRetry: T,
+    feedback: o
+  }), V = ge(E), q = Ee(l, a.length > 0, E), z = ne || F, oe = ke({
+    checked: ne,
     localRetry: i,
-    localMaxAttempts: y,
-    attempts: te,
-    serverCanRetry: se
+    localMaxAttempts: f,
+    attempts: X,
+    serverCanRetry: K
   });
-  function G(b) {
-    g == null || g(b);
+  function Q(v) {
+    y == null || y(v);
   }
-  function ee(b, x) {
-    const k = b + x;
-    if (k < 0 || k >= T.length) return;
-    const Z = T.slice(), [de] = Z.splice(b, 1);
-    Z.splice(k, 0, de), F(Z), q.recordResponse(Z.map((_) => _.id));
+  function G(v, w) {
+    const A = v + w;
+    if (A < 0 || A >= $.length) return;
+    const O = $.slice(), [ae] = O.splice(v, 1);
+    O.splice(A, 0, ae), P(O), H.recordResponse(O.map((k) => k.id));
   }
-  function re(b, x) {
-    V || (b.key === "ArrowUp" && (b.preventDefault(), ee(x, -1)), b.key === "ArrowDown" && (b.preventDefault(), ee(x, 1)));
+  function ee(v, w) {
+    z || (v.key === "ArrowUp" && (v.preventDefault(), G(w, -1)), v.key === "ArrowDown" && (v.preventDefault(), G(w, 1)));
   }
-  async function N() {
-    if (O) return;
-    const b = te + 1, x = T.map((_) => _.id), k = { itemIds: x };
-    if (K && E) {
-      L(!0), j("informative"), U("Checking your answer…");
-      const _ = await qe(
+  async function te() {
+    if (F) return;
+    const v = X + 1, w = $.map((k) => k.id), A = { itemIds: w };
+    if (V && E) {
+      W(!0), ce("informative"), L("Checking your answer…");
+      const k = await qe(
         E,
-        k,
-        l,
+        A,
+        o,
         "Your sequence has been recorded."
       );
-      if (L(!1), !_.ok) {
-        $(!1), H(null), J(!1), j("informative"), U(_.message), G({ completed: !1, correct: null, attempts: b, responses: k, status: "error" });
+      if (W(!1), !k.ok) {
+        M(!1), J(null), B(!1), ce("informative"), L(k.message), Q({ completed: !1, correct: null, attempts: v, responses: A, status: "error" });
         return;
       }
-      R(), z(b), $(!0), H(_.marked.correct), J(_.marked.canRetry), j(_.marked.status), U(_.marked.message), G(_e(_.marked, b, k));
+      Y(), Z(v), M(!0), J(k.marked.correct), B(k.marked.canRetry), ce(k.marked.status), L(k.marked.message), Q(_e(k.marked, v, A));
       return;
     }
-    const Z = X ? x.filter((_, ae) => _ === a[ae]).length : 0, de = X ? Z === a.length && x.length === a.length : null;
-    R(), z(b), $(!0), H(null), j(de === !0 ? "correct" : de === !1 ? "incorrect" : "informative"), U(X ? de ? (l == null ? void 0 : l.correct) || "That order matches the expected sequence." : (l == null ? void 0 : l.incorrect) || "Check the sequence and try again." : "Your sequence has been recorded."), G({
+    const O = q ? w.filter((k, le) => k === a[le]).length : 0, ae = q ? O === a.length && w.length === a.length : null;
+    Y(), Z(v), M(!0), J(null), ce(ae === !0 ? "correct" : ae === !1 ? "incorrect" : "informative"), L(q ? ae ? (o == null ? void 0 : o.correct) || "That order matches the expected sequence." : (o == null ? void 0 : o.incorrect) || "Check the sequence and try again." : "Your sequence has been recorded."), Q({
       completed: !0,
-      correct: de,
-      score: X ? { correct: Z, total: a.length } : void 0,
-      attempts: b,
-      responses: k
+      correct: ae,
+      score: q ? { correct: O, total: a.length } : void 0,
+      attempts: v,
+      responses: A
     });
   }
-  function B() {
-    W(), F(v), $(!1), L(!1), H(null), J(void 0), j("neutral"), U(""), q.recordResponse(v.map((b) => b.id)), G({
+  function N() {
+    U(), P(b), M(!1), W(!1), J(null), B(void 0), ce("neutral"), L(""), H.recordResponse(b.map((v) => v.id)), Q({
       completed: !1,
       correct: null,
-      attempts: te,
-      responses: { itemIds: v.map((b) => b.id) }
+      attempts: X,
+      responses: { itemIds: b.map((v) => v.id) }
     });
   }
   return /* @__PURE__ */ d(
@@ -1710,23 +1720,23 @@ function dr({
       className: "lp-block lp-block--interactive",
       "data-lp-block": "ordering",
       "data-lp-block-id": e,
-      "aria-busy": O || void 0,
+      "aria-busy": F || void 0,
       children: [
         t ? /* @__PURE__ */ c("h3", { children: t }) : null,
         s ? /* @__PURE__ */ c("p", { className: "lp-instructions", children: s }) : null,
         /* @__PURE__ */ c("p", { children: r }),
-        /* @__PURE__ */ c("ol", { className: "lp-activity-list", children: T.map((b, x) => /* @__PURE__ */ d(
+        /* @__PURE__ */ c("ol", { className: "lp-activity-list", children: $.map((v, w) => /* @__PURE__ */ d(
           "li",
           {
             className: "lp-card",
-            tabIndex: V ? -1 : 0,
-            "aria-label": `${b.label}, position ${x + 1} of ${T.length}`,
-            onKeyDown: (k) => re(k, x),
+            tabIndex: z ? -1 : 0,
+            "aria-label": `${v.label}, position ${w + 1} of ${$.length}`,
+            onKeyDown: (A) => ee(A, w),
             children: [
               /* @__PURE__ */ c("p", { children: /* @__PURE__ */ d("strong", { children: [
-                x + 1,
+                w + 1,
                 ". ",
-                b.label
+                v.label
               ] }) }),
               /* @__PURE__ */ d("div", { className: "lp-card__actions", children: [
                 /* @__PURE__ */ d(
@@ -1734,11 +1744,11 @@ function dr({
                   {
                     type: "button",
                     className: "lp-button lp-button--secondary",
-                    disabled: V || x === 0,
-                    onClick: () => ee(x, -1),
+                    disabled: z || w === 0,
+                    onClick: () => G(w, -1),
                     children: [
                       "Move ",
-                      b.label,
+                      v.label,
                       " up"
                     ]
                   }
@@ -1748,11 +1758,11 @@ function dr({
                   {
                     type: "button",
                     className: "lp-button lp-button--secondary",
-                    disabled: V || x === T.length - 1,
-                    onClick: () => ee(x, 1),
+                    disabled: z || w === $.length - 1,
+                    onClick: () => G(w, 1),
                     children: [
                       "Move ",
-                      b.label,
+                      v.label,
                       " down"
                     ]
                   }
@@ -1760,13 +1770,13 @@ function dr({
               ] })
             ]
           },
-          b.id
+          v.id
         )) }),
         /* @__PURE__ */ d("div", { className: "lp-card__actions", children: [
-          /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: () => void N(), disabled: V, children: O ? "Checking…" : "Check order" }),
-          ie ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: B, children: "Try again" }) : null
+          /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: () => void te(), disabled: z, children: F ? "Checking…" : "Check order" }),
+          oe ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: N, children: "Try again" }) : null
         ] }),
-        /* @__PURE__ */ c(Ne, { state: Q, message: Y })
+        /* @__PURE__ */ c(Ne, { state: R, message: se })
       ]
     }
   );
@@ -1821,65 +1831,65 @@ function gr({
   value: s,
   defaultValue: n = "",
   minChars: a,
-  minimumCharacters: l,
-  defaultMinChars: o = He,
+  minimumCharacters: o,
+  defaultMinChars: l = He,
   rows: i = 4,
-  disabled: m = !1,
+  disabled: h = !1,
   hidePrompt: u = !1,
-  onChange: y
+  onChange: f
 }) {
-  const f = Le(), h = e || f, C = rt({ minChars: a, minimumCharacters: l }, o), I = typeof s == "string", [E, g] = M(String(n || "")), [v, S] = M(""), T = I ? s : E, F = T.trim().length, q = F >= C;
-  function te($) {
-    I || g($), y == null || y($);
+  const g = Le(), m = e || g, C = rt({ minChars: a, minimumCharacters: o }, l), T = typeof s == "string", [E, y] = x(String(n || "")), [b, S] = x(""), $ = T ? s : E, P = $.trim().length, H = P >= C;
+  function X(M) {
+    T || y(M), f == null || f(M);
   }
-  function z($) {
-    $.preventDefault(), S("Paste is disabled. Type your answer in your own words.");
+  function Z(M) {
+    M.preventDefault(), S("Paste is disabled. Type your answer in your own words.");
   }
-  function ce($) {
-    $.preventDefault(), S("Dropping text is disabled. Type your answer in your own words.");
+  function ne(M) {
+    M.preventDefault(), S("Dropping text is disabled. Type your answer in your own words.");
   }
   return /* @__PURE__ */ d("div", { className: "lp-form lp-learning-text-field", "data-lp-learning-text-field": "", children: [
-    /* @__PURE__ */ d("label", { className: "lp-field", htmlFor: h, children: [
+    /* @__PURE__ */ d("label", { className: "lp-field", htmlFor: m, children: [
       u ? /* @__PURE__ */ c("span", { className: "lp-visually-hidden", children: t }) : /* @__PURE__ */ c("span", { className: "lp-field__label", children: t }),
       /* @__PURE__ */ c(
         "textarea",
         {
-          id: h,
+          id: m,
           className: "lp-textarea",
           "data-lp-response": "",
           "data-lp-min-chars": String(C),
           rows: i,
-          value: T,
+          value: $,
           placeholder: r,
           minLength: C,
           autoComplete: "off",
-          disabled: m,
-          "aria-describedby": `${h}-count ${h}-notice`,
-          onChange: ($) => te($.target.value),
-          onPaste: z,
-          onDrop: ce
+          disabled: h,
+          "aria-describedby": `${m}-count ${m}-notice`,
+          onChange: (M) => X(M.target.value),
+          onPaste: Z,
+          onDrop: ne
         }
       )
     ] }),
     /* @__PURE__ */ c(
       "p",
       {
-        id: `${h}-count`,
+        id: `${m}-count`,
         className: "lp-char-count",
         "data-lp-char-count": "",
-        "data-lp-met": q ? "true" : "false",
+        "data-lp-met": H ? "true" : "false",
         "aria-live": "polite",
-        children: `${F} / ${C} characters minimum`
+        children: `${P} / ${C} characters minimum`
       }
     ),
     /* @__PURE__ */ c(
       "p",
       {
-        id: `${h}-notice`,
+        id: `${m}-notice`,
         className: "lp-paste-notice",
         "data-lp-paste-notice": "",
         role: "status",
-        children: v
+        children: b
       }
     )
   ] });
@@ -1894,90 +1904,90 @@ function ct({
   prompt: s,
   instructions: n,
   guidance: a,
-  placeholder: l,
-  minChars: o,
+  placeholder: o,
+  minChars: l,
   minimumCharacters: i,
-  defaultMinChars: m = He,
+  defaultMinChars: h = He,
   rows: u = 4,
-  feedback: y,
-  retry: f = !0,
-  maxAttempts: h,
+  feedback: f,
+  retry: g = !0,
+  maxAttempts: m,
   initialResponse: C = "",
-  initialChecked: I = !1,
+  initialChecked: T = !1,
   initialCorrect: E,
-  initialCanRetry: g,
-  saveLabel: v = "Save response",
+  initialCanRetry: y,
+  saveLabel: b = "Save response",
   onMarkResponse: S,
-  onResult: T
+  onResult: $
 }) {
-  const F = rt({ minChars: o, minimumCharacters: i }, m), [q, te] = Ye(String(C || ""), ""), [z, ce] = M(0), [$, O] = Se(I, !!String(C || "").trim()), [L, D] = M(!1), Q = q.trim(), Y = Q.length, se = Y >= F, {
-    status: j,
-    message: U,
-    serverCanRetry: H,
-    setStatus: J,
-    setMessage: R,
-    setServerCorrect: W,
-    setServerCanRetry: K,
-    markLive: X,
-    markRetry: V
-  } = $e({
-    initialChecked: I,
-    hasResponse: !!Q,
+  const P = rt({ minChars: l, minimumCharacters: i }, h), [H, X] = Ye(String(C || ""), ""), [Z, ne] = x(0), [M, F] = Se(T, !!String(C || "").trim()), [W, j] = x(!1), R = H.trim(), se = R.length, K = se >= P, {
+    status: ce,
+    message: L,
+    serverCanRetry: J,
+    setStatus: B,
+    setMessage: Y,
+    setServerCorrect: U,
+    setServerCanRetry: V,
+    markLive: q,
+    markRetry: z
+  } = Me({
+    initialChecked: T,
+    hasResponse: !!R,
     initialCorrect: E,
-    initialCanRetry: g,
-    feedback: y
-  }), ie = ge(S), G = $ || L, ee = ke({
-    checked: $,
-    localRetry: f,
-    localMaxAttempts: h,
-    attempts: z,
-    serverCanRetry: H
+    initialCanRetry: y,
+    feedback: f
+  }), oe = ge(S), Q = M || W, G = ke({
+    checked: M,
+    localRetry: g,
+    localMaxAttempts: m,
+    attempts: Z,
+    serverCanRetry: J
   });
-  function re(b) {
-    T == null || T(b);
+  function ee(v) {
+    $ == null || $(v);
   }
-  async function N() {
-    if (L) return;
-    if (!se) {
-      J("informative"), R(vr(F, Y));
+  async function te() {
+    if (W) return;
+    if (!K) {
+      B("informative"), Y(vr(P, se));
       return;
     }
-    const b = z + 1;
-    if (ie && S) {
-      D(!0), J("informative"), R("Saving your response…");
+    const v = Z + 1;
+    if (oe && S) {
+      j(!0), B("informative"), Y("Saving your response…");
       try {
-        const k = xe(
-          await S(Q),
-          y,
+        const A = xe(
+          await S(R),
+          f,
           a || "Your response has been recorded."
         );
-        X(), ce(b), O(!0), W(k.correct), K(k.canRetry), J(k.status), R(k.requiresReview || k.correct !== null ? k.message : a || k.message), re(_e(k, b, Q));
-      } catch (k) {
-        O(!1), W(null), K(!1), J("informative"), R(De(k)), re({
+        q(), ne(v), F(!0), U(A.correct), V(A.canRetry), B(A.status), Y(A.requiresReview || A.correct !== null ? A.message : a || A.message), ee(_e(A, v, R));
+      } catch (A) {
+        F(!1), U(null), V(!1), B("informative"), Y(De(A)), ee({
           completed: !1,
           correct: null,
-          attempts: b,
-          responses: Q,
+          attempts: v,
+          responses: R,
           status: "error"
         });
       } finally {
-        D(!1);
+        j(!1);
       }
       return;
     }
-    const x = a || (y == null ? void 0 : y.correct) || "Saved.";
-    X(), ce(b), O(!0), W(null), J("informative"), R(x), re({
+    const w = a || (f == null ? void 0 : f.correct) || "Saved.";
+    q(), ne(v), F(!0), U(null), B("informative"), Y(w), ee({
       completed: !0,
       correct: null,
-      attempts: b,
-      responses: Q
+      attempts: v,
+      responses: R
     });
   }
-  function B() {
-    V(), te(""), O(!1), D(!1), W(null), K(void 0), J("neutral"), R(""), re({
+  function N() {
+    z(), X(""), F(!1), j(!1), U(null), V(void 0), B("neutral"), Y(""), ee({
       completed: !1,
       correct: null,
-      attempts: z,
+      attempts: Z,
       responses: ""
     });
   }
@@ -1987,7 +1997,7 @@ function ct({
       className: "lp-block lp-block--interactive lp-form",
       "data-lp-block": t,
       "data-lp-block-id": e,
-      "aria-busy": L || void 0,
+      "aria-busy": W || void 0,
       children: [
         r ? /* @__PURE__ */ c("h3", { children: r }) : null,
         n ? /* @__PURE__ */ c("p", { className: "lp-instructions", children: n }) : null,
@@ -1996,21 +2006,21 @@ function ct({
           {
             id: `${e}-field`,
             prompt: s,
-            placeholder: l,
-            value: q,
-            minChars: o,
+            placeholder: o,
+            value: H,
+            minChars: l,
             minimumCharacters: i,
-            defaultMinChars: m,
+            defaultMinChars: h,
             rows: u,
-            disabled: G,
-            onChange: te
+            disabled: Q,
+            onChange: X
           }
         ),
         /* @__PURE__ */ d("div", { className: "lp-card__actions", children: [
-          /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: () => void N(), disabled: G, children: L ? "Saving…" : v }),
-          ee ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: B, children: "Try again" }) : null
+          /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: () => void te(), disabled: Q, children: W ? "Saving…" : b }),
+          G ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: N, children: "Try again" }) : null
         ] }),
-        /* @__PURE__ */ c(Ne, { state: j, message: U })
+        /* @__PURE__ */ c(Ne, { state: ce, message: L })
       ]
     }
   );
@@ -2066,18 +2076,19 @@ function kr({
   initialChecked: s,
   initialResult: n,
   onMarkResponse: a,
-  onResult: l
+  onResult: o
 }) {
-  const o = me(e.type), i = e.content || {}, m = me(i.presentation), u = Nr(
+  const l = me(e.type), i = e.content || {}, h = me(i.presentation), u = Nr(
     e,
     t || et({ questionId: fe(e), blockId: e.id })
-  ), y = (C) => l == null ? void 0 : l(C, e), f = fe(e), h = (() => {
-    if (o === "single-choice" || o === "option-cards" || m === "option-cards" || m === "true-false" || m === "picture-quiz")
+  ), f = (C) => o == null ? void 0 : o(C, e), g = fe(e), m = (() => {
+    if (l === "single-choice" || l === "option-cards" || h === "option-cards" || h === "true-false" || h === "picture-quiz")
       return /* @__PURE__ */ c(
         ar,
         {
           ...u,
           prompt: i.prompt || "Choose an option",
+          scenario: typeof i.scenario == "string" ? i.scenario : void 0,
           options: i.options || [],
           correctOptionId: i.correctOptionId,
           initialSelectedId: typeof r == "string" ? r : void 0,
@@ -2085,10 +2096,10 @@ function kr({
           initialCorrect: n == null ? void 0 : n.correct,
           initialCanRetry: n == null ? void 0 : n.canRetry,
           onMarkResponse: a,
-          onResult: y
+          onResult: f
         }
       );
-    if (o === "classification") {
+    if (l === "classification") {
       const C = r && typeof r == "object" && !Array.isArray(r) ? r : void 0;
       return /* @__PURE__ */ c(
         nr,
@@ -2102,11 +2113,11 @@ function kr({
           initialCorrect: n == null ? void 0 : n.correct,
           initialCanRetry: n == null ? void 0 : n.canRetry,
           onMarkResponse: a,
-          onResult: y
+          onResult: f
         }
       );
     }
-    return o === "drag-drop" ? /* @__PURE__ */ c(
+    return l === "drag-drop" ? /* @__PURE__ */ c(
       sr,
       {
         ...u,
@@ -2119,9 +2130,9 @@ function kr({
         initialCorrect: n == null ? void 0 : n.correct,
         initialCanRetry: n == null ? void 0 : n.canRetry,
         onMarkResponse: a,
-        onResult: y
+        onResult: f
       }
-    ) : o === "fill-gap" || o === "phrase-completion" ? /* @__PURE__ */ c(
+    ) : l === "fill-gap" || l === "phrase-completion" ? /* @__PURE__ */ c(
       ir,
       {
         ...u,
@@ -2134,9 +2145,9 @@ function kr({
         initialCorrect: n == null ? void 0 : n.correct,
         initialCanRetry: n == null ? void 0 : n.canRetry,
         onMarkResponse: a,
-        onResult: y
+        onResult: f
       }
-    ) : o === "ordering" || o === "sequence" ? /* @__PURE__ */ c(
+    ) : l === "ordering" || l === "sequence" ? /* @__PURE__ */ c(
       dr,
       {
         ...u,
@@ -2148,9 +2159,9 @@ function kr({
         initialCorrect: n == null ? void 0 : n.correct,
         initialCanRetry: n == null ? void 0 : n.canRetry,
         onMarkResponse: a,
-        onResult: y
+        onResult: f
       }
-    ) : o === "short-response" ? /* @__PURE__ */ c(
+    ) : l === "short-response" ? /* @__PURE__ */ c(
       br,
       {
         id: u.id,
@@ -2168,9 +2179,9 @@ function kr({
         initialCorrect: n == null ? void 0 : n.correct,
         initialCanRetry: n == null ? void 0 : n.canRetry,
         onMarkResponse: a,
-        onResult: y
+        onResult: f
       }
-    ) : o === "reflection" ? /* @__PURE__ */ c(
+    ) : l === "reflection" ? /* @__PURE__ */ c(
       Cr,
       {
         id: u.id,
@@ -2188,15 +2199,15 @@ function kr({
         initialCorrect: n == null ? void 0 : n.correct,
         initialCanRetry: n == null ? void 0 : n.canRetry,
         onMarkResponse: a,
-        onResult: y
+        onResult: f
       }
-    ) : /* @__PURE__ */ d("p", { className: "lp-card__meta", "data-lp-block": o, children: [
+    ) : /* @__PURE__ */ d("p", { className: "lp-card__meta", "data-lp-block": l, children: [
       "This ",
-      o || "unknown",
+      l || "unknown",
       " block is not part of the React activity catalogue yet."
     ] });
   })();
-  return /* @__PURE__ */ c(Kt, { questionId: f, children: h });
+  return /* @__PURE__ */ c(Kt, { questionId: g, children: m });
 }
 function _r(e, t, r, s) {
   if (s === "local") return r;
@@ -2210,58 +2221,58 @@ function Qr({
   initialResults: s = {},
   renderFallback: n,
   platform: a,
-  markingMode: l,
-  shuffleSalt: o,
+  markingMode: o,
+  shuffleSalt: l,
   onMarkResponse: i,
-  onResult: m
+  onResult: h
 }) {
-  var E, g;
-  const [u, y] = M(0), f = ut(e) || void 0, h = _r(a, e, i, l), C = pe(
-    () => Ut(a, e.id, f),
-    [e.id, f, a]
-  ), I = Vt(C, t, r, s);
+  var E, y;
+  const [u, f] = x(0), g = ut(e) || void 0, m = _r(a, e, i, o), C = pe(
+    () => Ut(a, e.id, g),
+    [e.id, g, a]
+  ), T = Vt(C, t, r, s);
   return /* @__PURE__ */ c(Ht, { store: C, children: /* @__PURE__ */ d(
     "article",
     {
       className: "lp-activity panel",
       "data-lp-activity": e.id,
-      "data-lp-activity-version": f,
+      "data-lp-activity-version": g,
       children: [
         (E = e.metadata) != null && E.title ? /* @__PURE__ */ c("h3", { children: e.metadata.title }) : null,
-        (g = e.metadata) != null && g.summary ? /* @__PURE__ */ c("p", { children: e.metadata.summary }) : null,
-        /* @__PURE__ */ c("div", { className: "lp-activity-list", children: (e.blocks || []).map((v) => {
-          if (nt(v.type)) {
+        (y = e.metadata) != null && y.summary ? /* @__PURE__ */ c("p", { children: e.metadata.summary }) : null,
+        /* @__PURE__ */ c("div", { className: "lp-activity-list", children: (e.blocks || []).map((b) => {
+          if (nt(b.type)) {
             const S = et({
               activityId: e.id,
-              activityVersion: f,
-              questionId: fe(v),
-              blockId: v.id,
-              shuffleSalt: o
+              activityVersion: g,
+              questionId: fe(b),
+              blockId: b.id,
+              shuffleSalt: l
             });
             return /* @__PURE__ */ c(
               kr,
               {
-                block: v,
+                block: b,
                 shuffleSeed: S,
-                initialResponse: I.responses[fe(v)],
-                initialChecked: !!I.checked[fe(v)],
-                initialResult: I.results[fe(v)] || s[fe(v)],
-                onMarkResponse: h ? (T) => h({
+                initialResponse: T.responses[fe(b)],
+                initialChecked: !!T.checked[fe(b)],
+                initialResult: T.results[fe(b)] || s[fe(b)],
+                onMarkResponse: m ? ($) => m({
                   activityId: e.id,
-                  activityVersion: f || "",
-                  block: v,
-                  responses: T
+                  activityVersion: g || "",
+                  block: b,
+                  responses: $
                 }) : void 0,
-                onResult: m
+                onResult: h
               },
-              v.id
+              b.id
             );
           }
-          return n ? /* @__PURE__ */ c("div", { children: n(v) }, v.id) : /* @__PURE__ */ d("p", { className: "lp-card__meta", "data-lp-block": me(v.type), children: [
+          return n ? /* @__PURE__ */ c("div", { children: n(b) }, b.id) : /* @__PURE__ */ d("p", { className: "lp-card__meta", "data-lp-block": me(b.type), children: [
             "This ",
-            me(v.type) || "unknown",
+            me(b.type) || "unknown",
             " block is not part of the React activity catalogue yet."
-          ] }, v.id);
+          ] }, b.id);
         }) }, u),
         /* @__PURE__ */ d("div", { className: "lp-activity-actions", children: [
           /* @__PURE__ */ c(
@@ -2270,7 +2281,7 @@ function Qr({
               type: "button",
               className: "lp-button lp-button--secondary",
               "data-lp-reset-activity": e.id,
-              onClick: () => y((v) => v + 1),
+              onClick: () => f((b) => b + 1),
               children: "Reset activity"
             }
           ),
@@ -2290,13 +2301,13 @@ function st({
   score: s,
   progress: n,
   completed: a = !0,
-  attempts: l,
-  message: o,
+  attempts: o,
+  message: l,
   showStatus: i = !0,
-  showDisclaimer: m = !0,
+  showDisclaimer: h = !0,
   collapsed: u = !1
 }) {
-  const y = t || r, f = Sr(s, n), h = Math.round(f * 100), C = a ? "Completed" : "In progress", I = s ? `${s.correct} / ${s.total}` : null, E = s ? `${s.correct} of ${s.total} correct` : null, g = typeof l == "number" ? `${l} ${l === 1 ? "attempt" : "attempts"}` : null;
+  const f = t || r, g = Sr(s, n), m = Math.round(g * 100), C = a ? "Completed" : "In progress", T = s ? `${s.correct} / ${s.total}` : null, E = s ? `${s.correct} of ${s.total} correct` : null, y = typeof o == "number" ? `${o} ${o === 1 ? "attempt" : "attempts"}` : null;
   return /* @__PURE__ */ d(
     "div",
     {
@@ -2306,34 +2317,34 @@ function st({
       children: [
         e ? /* @__PURE__ */ c("p", { className: "lp-progress-summary__title", children: /* @__PURE__ */ c("strong", { children: e }) }) : null,
         i ? /* @__PURE__ */ c(Te, { status: a ? "completed" : "progress", label: C }) : null,
-        I ? /* @__PURE__ */ c(
+        T ? /* @__PURE__ */ c(
           "p",
           {
             className: "lp-progress-summary__score",
             "data-lp-progress-score": "",
             "aria-label": E || void 0,
-            children: I
+            children: T
           }
         ) : null,
         E ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: E }) : null,
-        !u && y ? /* @__PURE__ */ c("p", { className: "lp-progress-summary__badge", "data-lp-progress-badge": "", children: /* @__PURE__ */ c("strong", { children: y }) }) : null,
+        !u && f ? /* @__PURE__ */ c("p", { className: "lp-progress-summary__badge", "data-lp-progress-badge": "", children: /* @__PURE__ */ c("strong", { children: f }) }) : null,
         u ? null : /* @__PURE__ */ d(ot, { children: [
           /* @__PURE__ */ c(
             "progress",
             {
               className: "lp-progress",
               max: 100,
-              value: h,
-              "aria-label": `${h}% complete`
+              value: m,
+              "aria-label": `${m}% complete`
             }
           ),
           /* @__PURE__ */ d("p", { className: "lp-card__meta", children: [
-            h,
+            m,
             "% complete"
           ] }),
-          g ? /* @__PURE__ */ c("p", { children: g }) : null,
-          o ? /* @__PURE__ */ c("p", { children: o }) : null,
-          m ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: "This summary is practice feedback, not an official mark." }) : null
+          y ? /* @__PURE__ */ c("p", { children: y }) : null,
+          l ? /* @__PURE__ */ c("p", { children: l }) : null,
+          h ? /* @__PURE__ */ c("p", { className: "lp-card__meta", children: "This summary is practice feedback, not an official mark." }) : null
         ] })
       ]
     }
@@ -2354,16 +2365,16 @@ function en({
   score: s,
   badge: n,
   subtitle: a,
-  progress: l,
-  attempts: o,
+  progress: o,
+  attempts: l,
   message: i,
-  onClose: m,
+  onClose: h,
   onReview: u,
-  onNext: y,
-  nextLabel: f = "Continue",
-  reviewLabel: h = "Review"
+  onNext: f,
+  nextLabel: g = "Continue",
+  reviewLabel: m = "Review"
 }) {
-  const C = be(null), I = Le();
+  const C = be(null), T = Le();
   return ye(() => {
     wr(C.current, e);
   }, [e]), e ? /* @__PURE__ */ d(
@@ -2371,20 +2382,20 @@ function en({
     {
       ref: C,
       className: "lp-dialog",
-      "aria-labelledby": I,
+      "aria-labelledby": T,
       onCancel: (E) => {
-        E.preventDefault(), m == null || m();
+        E.preventDefault(), h == null || h();
       },
       children: [
         /* @__PURE__ */ d("header", { className: "lp-dialog__header", children: [
-          /* @__PURE__ */ c("h2", { id: I, children: t }),
+          /* @__PURE__ */ c("h2", { id: T, children: t }),
           /* @__PURE__ */ c(
             "button",
             {
               type: "button",
               className: "lp-dialog__close",
               "aria-label": `Close ${t}`,
-              onClick: m,
+              onClick: h,
               children: "Close"
             }
           )
@@ -2397,14 +2408,14 @@ function en({
               score: s,
               badge: n,
               subtitle: a,
-              progress: l,
-              attempts: o,
+              progress: o,
+              attempts: l,
               message: i
             }
           ),
           /* @__PURE__ */ d("div", { className: "lp-form__actions", children: [
-            u ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: u, children: h }) : null,
-            y ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: y, children: f }) : null
+            u ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button lp-button--secondary", onClick: u, children: m }) : null,
+            f ? /* @__PURE__ */ c("button", { type: "button", className: "lp-button", onClick: f, children: g }) : null
           ] })
         ] })
       ]
@@ -2436,9 +2447,9 @@ function tn({
   collapseLabel: n = "Hide progress details",
   ...a
 }) {
-  const [l, o] = M(t), i = typeof e == "boolean" ? e : l, m = Le(), u = a.title || "Practice progress";
-  function y(f) {
-    typeof e != "boolean" && o(f), r == null || r(f);
+  const [o, l] = x(t), i = typeof e == "boolean" ? e : o, h = Le(), u = a.title || "Practice progress";
+  function f(g) {
+    typeof e != "boolean" && l(g), r == null || r(g);
   }
   return /* @__PURE__ */ d(
     "aside",
@@ -2450,15 +2461,15 @@ function tn({
       "data-lp-docked": "left",
       "data-lp-collapsed": i ? "true" : "false",
       children: [
-        /* @__PURE__ */ c("div", { id: m, children: /* @__PURE__ */ c(st, { ...a, title: u, collapsed: i }) }),
+        /* @__PURE__ */ c("div", { id: h, children: /* @__PURE__ */ c(st, { ...a, title: u, collapsed: i }) }),
         /* @__PURE__ */ c("div", { className: "lp-card__actions", style: { marginTop: "0.5rem" }, children: /* @__PURE__ */ c(
           "button",
           {
             type: "button",
             className: "lp-button lp-button--secondary",
             "aria-expanded": !i,
-            "aria-controls": m,
-            onClick: () => y(!i),
+            "aria-controls": h,
+            onClick: () => f(!i),
             children: i ? s : n
           }
         ) })
@@ -2571,7 +2582,7 @@ const Ir = {
       }
     }
   ]
-}, Mr = {
+}, $r = {
   id: "demo-sequence",
   metadata: { title: "RFID path" },
   blocks: [
@@ -2597,7 +2608,7 @@ const Ir = {
       }
     }
   ]
-}, $r = {
+}, Mr = {
   id: "demo-classification",
   metadata: { title: "RFID and NFC uses" },
   blocks: [
@@ -2665,8 +2676,8 @@ const Ir = {
   Tr,
   Er,
   xr,
-  Mr,
   $r,
+  Mr,
   Pr,
   Lr
 ];
@@ -2725,9 +2736,9 @@ function un(e, t) {
 }
 function pn(e, t) {
   const r = Object.values(e.completed).filter(Boolean).length, s = Object.values(e.scores).reduce(
-    (a, l) => ({
-      correct: a.correct + l.correct,
-      total: a.total + l.total
+    (a, o) => ({
+      correct: a.correct + o.correct,
+      total: a.total + o.total
     }),
     { correct: 0, total: 0 }
   ), n = Math.max(0, t.requiredBlocks);
@@ -2785,14 +2796,14 @@ export {
   Qr as InteractiveActivity,
   Kr as LEARNER_ACTIVITY_STATES,
   zr as LearnerHeader,
-  Mt as LearningOutcomeBadge,
+  $t as LearningOutcomeBadge,
   gr as LearningTextField,
   Wr as LoadingState,
   xt as Navigation,
   ar as OptionCards,
   ir as PhraseCompletion,
   tn as PracticeProgressPanel,
-  $t as ProgressCard,
+  Mt as ProgressCard,
   st as ProgressSummary,
   yr as REFLECTION_DEFAULT_MIN_CHARS,
   Cr as Reflection,
@@ -2825,12 +2836,12 @@ export {
   Jt as createMarkResponseHandler,
   er as createSeededRandom,
   rn as demoCatalogueActivities,
-  $r as demoClassification,
+  Mr as demoClassification,
   Er as demoDragDrop,
   Ir as demoOptionCards,
   xr as demoPhraseCompletion,
   Lr as demoReflection,
-  Mr as demoSequence,
+  $r as demoSequence,
   Pr as demoShortResponse,
   Tr as demoTrueFalse,
   ln as emptyPracticeProgress,
@@ -2859,11 +2870,11 @@ export {
   dn as scorableBlocksComplete,
   gt as shouldShowContext,
   hr as shouldShuffle,
-  Me as shuffled,
+  $e as shuffled,
   tr as stableShuffle,
   ze as statusLabel,
   kt as statusTone,
-  $e as useRestoredCheckedFeedback,
+  Me as useRestoredCheckedFeedback,
   Bt as weekAccessFallbackCopy,
   Xe as weekIsAccessible
 };

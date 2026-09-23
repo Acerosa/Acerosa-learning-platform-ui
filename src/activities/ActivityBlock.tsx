@@ -106,6 +106,7 @@ export function ActivityBlock({
       <OptionCards
         {...mechanics}
         prompt={content.prompt || "Choose an option"}
+        scenario={typeof content.scenario === "string" ? content.scenario : undefined}
         options={content.options || []}
         correctOptionId={content.correctOptionId}
         initialSelectedId={typeof initialResponse === "string" ? initialResponse : undefined}
