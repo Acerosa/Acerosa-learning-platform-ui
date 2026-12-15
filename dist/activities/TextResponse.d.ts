@@ -19,12 +19,14 @@ export type TextResponseProps = {
     initialResponse?: string;
     initialChecked?: boolean;
     initialCorrect?: boolean | null;
+    initialRequiresReview?: boolean;
+    initialStatus?: "correct" | "incorrect" | "review" | "recorded" | "error";
     initialCanRetry?: boolean;
     saveLabel?: string;
     onMarkResponse?: OnMarkBlockResponse;
     onResult?: (result: ActivityResult) => void;
 };
-export declare function TextResponse({ id, blockType, title, prompt, instructions, guidance, placeholder, minChars, minimumCharacters, defaultMinChars, rows, feedback, retry, maxAttempts, initialResponse, initialChecked, initialCorrect, initialCanRetry, saveLabel, onMarkResponse, onResult }: TextResponseProps): ReactNode;
+export declare function TextResponse({ id, blockType, title, prompt, instructions, guidance, placeholder, minChars, minimumCharacters, defaultMinChars, rows, feedback, retry, maxAttempts, initialResponse, initialChecked, initialCorrect, initialRequiresReview, initialStatus, initialCanRetry, saveLabel, onMarkResponse, onResult }: TextResponseProps): ReactNode;
 export type ShortResponseProps = Omit<TextResponseProps, "blockType" | "defaultMinChars" | "rows"> & {
     rows?: number;
 };
