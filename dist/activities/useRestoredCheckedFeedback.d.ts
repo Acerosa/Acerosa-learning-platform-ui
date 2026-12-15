@@ -4,6 +4,8 @@ export type RestoredVerdictProps = {
     initialChecked?: boolean;
     hasResponse: boolean;
     initialCorrect?: boolean | null;
+    initialRequiresReview?: boolean;
+    initialStatus?: "correct" | "incorrect" | "review" | "recorded" | "error";
     initialCanRetry?: boolean;
     feedback?: ActivityFeedbackCopy;
 };

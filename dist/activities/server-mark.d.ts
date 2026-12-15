@@ -1,7 +1,7 @@
 import type { FeedbackState } from "./FeedbackPanel";
 import type { ActivityBlockDocument, ActivityDocument, ActivityFeedbackCopy, ActivityItemResult, ActivityResult, ActivityScore } from "./types";
 export declare const SERVER_CHECK_FAILED_MESSAGE = "Your answer could not be checked. Please try again.";
-export declare const SERVER_REVIEW_MESSAGE = "Your response has been recorded for review.";
+export declare const SERVER_REVIEW_MESSAGE = "Submitted \u2013 awaiting review.";
 export type MarkResponseRequest = {
     activityId: string;
     activityVersion: string;
@@ -49,6 +49,8 @@ export declare function restoredCheckedDisplay(options: {
     checked: boolean;
     hasResponse: boolean;
     correct?: boolean | null;
+    requiresReview?: boolean;
+    status?: "correct" | "incorrect" | "review" | "recorded" | "error";
     feedback?: ActivityFeedbackCopy;
     recordedMessage?: string;
 }): {

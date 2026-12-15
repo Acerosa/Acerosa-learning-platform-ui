@@ -10,6 +10,8 @@ export type RestoredVerdictProps = {
   initialChecked?: boolean;
   hasResponse: boolean;
   initialCorrect?: boolean | null;
+  initialRequiresReview?: boolean;
+  initialStatus?: "correct" | "incorrect" | "review" | "recorded" | "error";
   initialCanRetry?: boolean;
   feedback?: ActivityFeedbackCopy;
 };
@@ -35,6 +37,8 @@ export function useRestoredCheckedFeedback(options: RestoredVerdictProps): {
     checked,
     hasResponse: options.hasResponse,
     correct: options.initialCorrect,
+    requiresReview: options.initialRequiresReview,
+    status: options.initialStatus,
     feedback: options.feedback,
     recordedMessage: RESTORED_CHECKED_MESSAGE
   });
@@ -51,6 +55,8 @@ export function useRestoredCheckedFeedback(options: RestoredVerdictProps): {
       checked: true,
       hasResponse: true,
       correct: options.initialCorrect,
+      requiresReview: options.initialRequiresReview,
+      status: options.initialStatus,
       feedback: options.feedback,
       recordedMessage: RESTORED_CHECKED_MESSAGE
     });
@@ -67,7 +73,9 @@ export function useRestoredCheckedFeedback(options: RestoredVerdictProps): {
     options.hasResponse,
     options.initialCanRetry,
     options.initialChecked,
-    options.initialCorrect
+    options.initialCorrect,
+    options.initialRequiresReview,
+    options.initialStatus
   ]);
 
   return {

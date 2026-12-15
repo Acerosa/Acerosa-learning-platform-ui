@@ -37,6 +37,8 @@ export type TextResponseProps = {
   initialResponse?: string;
   initialChecked?: boolean;
   initialCorrect?: boolean | null;
+  initialRequiresReview?: boolean;
+  initialStatus?: "correct" | "incorrect" | "review" | "recorded" | "error";
   initialCanRetry?: boolean;
   saveLabel?: string;
   onMarkResponse?: OnMarkBlockResponse;
@@ -68,6 +70,8 @@ export function TextResponse({
   initialResponse = "",
   initialChecked = false,
   initialCorrect,
+  initialRequiresReview,
+  initialStatus,
   initialCanRetry,
   saveLabel = "Save response",
   onMarkResponse,
@@ -95,6 +99,8 @@ export function TextResponse({
     initialChecked,
     hasResponse: Boolean(trimmed),
     initialCorrect,
+    initialRequiresReview,
+    initialStatus,
     initialCanRetry,
     feedback
   });

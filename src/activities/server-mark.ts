@@ -9,7 +9,7 @@ import type {
 } from "./types";
 
 export const SERVER_CHECK_FAILED_MESSAGE = "Your answer could not be checked. Please try again.";
-export const SERVER_REVIEW_MESSAGE = "Your response has been recorded for review.";
+export const SERVER_REVIEW_MESSAGE = "Submitted – awaiting review.";
 
 export type MarkResponseRequest = {
   activityId: string;
@@ -154,6 +154,8 @@ export function restoredCheckedDisplay(options: {
   checked: boolean;
   hasResponse: boolean;
   correct?: boolean | null;
+  requiresReview?: boolean;
+  status?: "correct" | "incorrect" | "review" | "recorded" | "error";
   feedback?: ActivityFeedbackCopy;
   recordedMessage?: string;
 }): {
@@ -162,8 +164,14 @@ export function restoredCheckedDisplay(options: {
   serverCorrect: boolean | null;
 } | null {
   if (!options.checked || !options.hasResponse) return null;
+  const pendingReview = options.requiresReview === true || options.status === "review";
   const marked = displayForMark(
-    { completed: true, correct: options.correct ?? null },
+    {
+      completed: true,
+      correct: pendingReview ? null : options.correct ?? null,
+      requiresReview: pendingReview,
+      status: pendingReview ? "review" : options.status
+    },
     options.feedback,
     options.recordedMessage || RESTORED_CHECKED_MESSAGE
   );

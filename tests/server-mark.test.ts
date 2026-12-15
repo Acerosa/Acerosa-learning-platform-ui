@@ -91,4 +91,18 @@ describe("restoredCheckedDisplay", () => {
       feedback
     })).toBeNull();
   });
+
+  it("restores pending teacher review without treating score-zero as incorrect", () => {
+    expect(restoredCheckedDisplay({
+      checked: true,
+      hasResponse: true,
+      correct: null,
+      status: "review",
+      feedback
+    })).toEqual({
+      status: "informative",
+      message: "Submitted – awaiting review.",
+      serverCorrect: null
+    });
+  });
 });
