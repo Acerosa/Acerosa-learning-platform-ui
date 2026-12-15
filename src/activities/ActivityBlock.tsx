@@ -203,6 +203,8 @@ export function ActivityBlock({
         initialResponse={initialText(initialResponse)}
         initialChecked={initialChecked}
         initialCorrect={initialResult?.correct}
+        initialRequiresReview={initialResult?.status === "review"}
+        initialStatus={initialResult?.status}
         initialCanRetry={initialResult?.canRetry}
         onMarkResponse={onMarkResponse}
         onResult={emit}
@@ -226,6 +228,8 @@ export function ActivityBlock({
         initialResponse={initialText(initialResponse)}
         initialChecked={initialChecked}
         initialCorrect={initialResult?.correct}
+        initialRequiresReview={initialResult?.status === "review"}
+        initialStatus={initialResult?.status}
         initialCanRetry={initialResult?.canRetry}
         onMarkResponse={onMarkResponse}
         onResult={emit}

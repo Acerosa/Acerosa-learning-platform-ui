@@ -312,7 +312,7 @@ describe("OptionCards", () => {
     );
     await user.click(screen.getByRole("radio", { name: /SaaS/ }));
     await user.click(screen.getByRole("button", { name: "Check answer" }));
-    expect(await screen.findByText("Your response has been recorded for review.")).toBeInTheDocument();
+    expect(await screen.findByText("Submitted – awaiting review.")).toBeInTheDocument();
     expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({
       completed: true,
       correct: null,
@@ -668,7 +668,7 @@ describe("ShortResponse and Reflection", () => {
       target: { value: "A valid reflection that should be reviewed." }
     });
     await user.click(screen.getByRole("button", { name: "Save response" }));
-    expect(await screen.findByText("Your response has been recorded for review.")).toBeInTheDocument();
+    expect(await screen.findByText("Submitted – awaiting review.")).toBeInTheDocument();
     expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({
       completed: true,
       correct: null,
@@ -1164,7 +1164,7 @@ describe("Classification", () => {
     await user.click(screen.getByRole("button", { name: "Warehouse tracking" }));
     await user.click(screen.getByRole("button", { name: "Place in RFID" }));
     await user.click(screen.getByRole("button", { name: "Check types" }));
-    expect(await screen.findByText("Your response has been recorded for review.")).toBeInTheDocument();
+    expect(await screen.findByText("Submitted – awaiting review.")).toBeInTheDocument();
     expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({
       completed: true,
       correct: null,
